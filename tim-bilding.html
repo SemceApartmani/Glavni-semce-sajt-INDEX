@@ -283,8 +283,9 @@ body{overflow-x:hidden}
     .dva-dogadjaja{grid-template-columns:1fr !important;gap:50px}
     .dogadjaj-stub{width:100%!important}
     .dogadjaj-stub .galerija-subtitle{min-height:auto!important;text-align:center}
-    .galerija-fb-video,
+    .galerija-fb-video{max-width:100%!important;margin:0 auto;display:flex;justify-content:center}
     .ig-embed{max-width:100%!important;margin:0 auto}
+    .ig-embed blockquote{margin:1px auto !important}
 }
 
 /* ===== DVA DOGAĐAJA — poravnato ===== */
@@ -321,6 +322,17 @@ body{overflow-x:hidden}
     .dropdown-menu a{color:#ccb083;font-size:.95rem;padding:10px 18px 10px 34px;border-bottom:none}
 }
 
+/* ===== FINAL FIX: centriranje embedova na mobilnom (mora ostati poslednje u <style>) ===== */
+@media (max-width:950px){
+    .dva-dogadjaja{grid-template-columns:1fr !important}
+    .dogadjaj-stub{width:100% !important}
+    .galerija-fb-video{display:flex !important;justify-content:center !important;max-width:100% !important;margin:0 !important;padding:0 !important}
+    .galerija-fb-video iframe{margin:0 auto !important}
+    .ig-embed{max-width:100% !important;margin:0 auto !important;display:flex !important;justify-content:center !important}
+    .ig-embed blockquote{min-width:0 !important;width:calc(100% - 2px) !important;max-width:100% !important;margin:0 auto !important}
+    .ig-embed iframe{margin:0 auto !important}
+}
+
 </style>
 </head>
 <body>
@@ -334,18 +346,13 @@ body{overflow-x:hidden}
     <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">☰</button>
 
     <nav id="mainNav">
-        <a href="index.html#section-1">O nama</a>
-        <a href="index.html#section-2">Sadržaj</a>
-        <div class="nav-dropdown">
-            <a href="index.html#section-3">Aktivnosti</a>
-            <div class="dropdown-menu">
-                <a href="tim-bilding.html">Tim bilding i proslave</a>
-            </div>
-        </div>
-        <a href="index.html#section-4">Utisci</a>
-        <a href="index.html#section-5">Cene</a>
-        <a href="index.html#section-6">Kontakt</a>
-    </nav>
+    <a href="index.html">Apartmani</a>
+    <a href="tim-bilding.html">Tim bilding i proslave</a>
+    <a href="izleti-priroda-gljive.html">Avanture u prirodi</a>
+    <a href="izleti-priroda-gljive.html">Planinarenje</a>
+    <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
+</nav>
+  
 
     <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
 </header>
@@ -444,7 +451,7 @@ body{overflow-x:hidden}
 <!-- 4. Proslava Nove 2025 -->
 <div class="gal-block">
     <h3 class="galerija-subtitle">Proslava Nove 2025</h3>
-    <div class="galerija-video"><video controls preload="metadata" src="Leskovcani igraju bolja verzija.mp4">Vaš pregledač ne podržava reprodukciju videa.</video></div>
+    <div class="galerija-video"><video controls preload="metadata" src="Leskovcani igraju.mp4">Vaš pregledač ne podržava reprodukciju videa.</video></div>
 </div>
         
     <div class="gal-block">
