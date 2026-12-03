@@ -74,12 +74,16 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 /* ===== HAMBURGER (mobilni) ===== */
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
 
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -111,8 +115,6 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
@@ -120,6 +122,11 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="izleti-priroda-gljive.html">Planinarenje</a>
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
+
+<div class="header-actions">
+<button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+<button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+</div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -254,6 +261,71 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== SISTEM PREVODA — standardni blok ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim()}
+var SR_EN_RAW={
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain biking and Bikepacking",
+"Izletište Ropot":"Ropot Picnic Spot",
+"Kako stići?":"How to get there?",
+"← Vrati se na početnu":"← Back to homepage",
+"Miloša Obilića 16, selo Semče, 18245 Gadžin Han":"Miloša Obilića 16, village of Semče, 18245 Gadžin Han",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved.",
+"Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu, i to ne postepeno, već uvek odjednom. Dan ili dva pre nego što poteče, sa njenog izvora se čuju duboki zvuci nalik roptanju - otuda i ime. Kraj reke se, na širokoj livadi nalazi izletište sa klupama i vejnjacima koje žitelji okolnih sela redovno uređuju, i s kojeg se pruža pogled na rub Suve planine.":"Ropot is a temporary river, with a series of small waterfalls. It starts flowing every year in February or March, and dries up at the end of June or in July — not gradually, but always suddenly. A day or two before it starts flowing, deep sounds resembling rumbling can be heard from its spring — hence the name, Ropot means rumble. By the river, on a wide meadow, there is a picnic spot with benches and tables, regularly maintained by the residents of the surrounding villages, offering a view of the edge of Suva planina.",
+"Pođite ka najbližem izlazu iz Semča (jugozapad) i na prvom skretanju levo krenite ka selu Veliki Krčimir. Posle V. Krčimira nastavite ka selu Štrbovac. Pred ulaz u Štrbovac nalazi se skretanje za Ropot. Odatle do samog izvora i izletišta ima oko 500 m peške.":"Head towards the nearest exit from Semče (southwest) and at the first turn to the left set off towards the village of Veliki Krčimir. After V. Krčimir, continue towards the village of Štrbovac. Just before the entrance to Štrbovac there is a path to Ropot. From there it is about 500 m on foot and uphill to the source of the river and the picnic spot."
+};
+var SR_EN={};for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+var langPairs=[];
+function collectLang(){
+    langPairs=[];
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+    var n;
+    while((n=w.nextNode())){
+        var el=n.parentElement;
+        if(!el){continue}
+        var t=el.tagName;
+        if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'){continue}
+        if(el.id==='langBtn'){continue}
+        var key=normKey(n.nodeValue);
+        if(key&&SR_EN.hasOwnProperty(key)){
+            langPairs.push({node:n,sr:n.nodeValue,key:key});
+        }
+    }
+}
+function setLang(lang){
+    for(var i=0;i<langPairs.length;i++){
+        var lp=langPairs[i];
+        var v=lp.node.nodeValue;
+        var lead=(v.match(/^\s*/)||[''])[0];
+        var trail=(v.match(/\s*$/)||[''])[0];
+        var core;
+        if(lang==='en'){core=SR_EN[lp.key]}
+        else{core=String(lp.sr).replace(/^\s+/,'').replace(/\s+$/,'')}
+        if(core!==undefined){lp.node.nodeValue=lead+core+trail}
+    }
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    try{localStorage.setItem('aps_lang',(lang==='en')?'en':'sr')}catch(e){}
+    var b=document.getElementById('langBtn');
+    if(b){b.textContent=(lang==='en')?'SR':'EN'}
+}
+function toggleLang(){
+    var cur=(document.documentElement.lang==='en')?'en':'sr';
+    setLang(cur==='en'?'sr':'en');
+}
+function initLang(){
+    collectLang();
+    var saved=null;
+    try{saved=localStorage.getItem('aps_lang')}catch(e){}
+    if(saved==='en'){setLang('en')}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>

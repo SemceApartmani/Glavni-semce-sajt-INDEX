@@ -74,12 +74,19 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 /* ===== HAMBURGER (mobilni) ===== */
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
+/* zlatni linkovi u pasusu info-text (link ka Zavidincu je tu) */
+.info-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.info-text a:hover{color:white}
 
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -111,16 +118,18 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
-    <a href="index.html">Početna</a>
+    <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
     <a href="izleti-priroda-gljive.html">Avanture u prirodi</a>
     <a href="izleti-priroda-gljive.html">Planinarenje</a>
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
 
+<div class="header-actions">
+<button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+<button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+</div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -155,7 +164,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <section class="info-section">
     <div class="info-grid">
         <div>
-            <p class="info-text">Za &#8222;Zaplanjski Stounhend&#382;&#8220; visine 2,5 m se ne zna sa sigurno&#353;&#263;u da li je delo prirode ili &#269;oveka. Mnogi veruju da se tu nalazila rimska osmatra&#269;nica ili &#269;ak celo naselje. S obzirom na veli&#269;anstven pogled koji se pru&#382;a s Tri Kamena, ideja o osmatra&#269;nici itekako ima smisla. O njoj postoje razne legende, a naziva se jo&#353; i Devoja&#269;ki Kamen, Ostatovi&#269;ki kamen (po obli&#382;njem selu) ili Tri Sestre. Nalazi se na oko 900 m nadmorske visine. Jedna legenda ka&#382;e da je u pitanju bio kalendar iz rimskog doba i da kamenje treba da baca razli&#269;itu senku u zavisnosti od godi&#353;njeg doba. Ta ista legenda ka&#382;e i da je nekad bilo 4 kamena. U pro&#353;losti su ga dosta obilazili traga&#269;i za zlatom, a postoji i pri&#269;a da se iza ovih kamenova krila lokalna devojka be&#382;e&#263;i pred Turcima koji su joj prethodno ubili oca.</p>
+            <p class="info-text">Za &#8222;Zaplanjski Stounhend&#382;&#8220; visine 2,5 m se ne zna sa sigurno&#353;&#263;u da li je delo prirode ili &#269;oveka. Mnogi veruju da se tu nalazila rimska osmatra&#269;nica ili &#269;ak celo naselje. S obzirom na veli&#269;anstven pogled koji se pru&#382;a s Tri Kamena, ideja o osmatra&#269;nici itekako ima smisla. O njoj postoje razne legende, a naziva se jo&#353; i Devoja&#269;ki Kamen, Ostatovi&#269;ki kamen (po obli&#382;njem selu) ili Tri Sestre. Nalazi se na oko 900 m nadmorske visine. Jedna legenda ka&#382;e da je u pitanju bio kalendar iz rimskog doba i da kamenje treba da baca razli&#269;itu senku u zavisnosti od godi&#353;njeg doba. Ta ista legenda ka&#382;e i da je nekad bilo 4 kamena. U pro&#353;losti su ga dosta obilazili traga&#269;i za zlatom, a postoji i pri&#269;a da se iza ovih kamenova krila lokalna devojka be&#382;e&#263;i pred Turcima koji su joj prethodno ubili oca. Ako se penjete na Tri Kamena, preporučujemo da svratite u obližnji manastir <a href="Zavidince.html">Zavidince</a> - u pitanju je srednjevekovna zadužbina Mrnjavčevića, i dom drveta starog 700 godina.</p>
 
             <h3 class="directions-title">Kako stići?</h3>
             <p class="directions-text">Pođite ka najbližem izlazu iz Semča (jugozapad, u pravcu sela Ličje), i priključite se na put 134, kojim idete levo sve do skretanja za selo Ostatovica. Odatle vas čeka 500 m uspona peške. Staza do Tri Kamena je jasno obeležena i redovno se održava.</p>
@@ -246,6 +255,79 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== SISTEM PREVODA — standardni blok ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim()}
+var SR_EN_RAW={
+"Apartmanski smeštaj":"Accomodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain biking and bikepacking",
+"Kako stići?":"How to get there?",
+"← Vrati se na početnu":"← Back to homepage",
+"Miloša Obilića 16, selo Semče, 18245 Gadžin Han":"Miloša Obilića 16, village of Semče, 18245 Gadžin Han",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved."
+};
+var SR_EN={};for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+/* fragmenti — rečenica sa linkom ka Zavidincu */
+SR_EN[normKey('Za „Zaplanjski Stounhendž“ visine 2,5 m se ne zna sa sigurnošću da li je delo prirode ili čoveka. Mnogi veruju da se tu nalazila rimska osmatračnica ili čak celo naselje. S obzirom na veličanstven pogled koji se pruža s Tri Kamena, ideja o osmatračnici itekako ima smisla. O njoj postoje razne legende, a naziva se još i Devojački Kamen, Ostatovički kamen (po obližnjem selu) ili Tri Sestre. Nalazi se na oko 900 m nadmorske visine. Jedna legenda kaže da je u pitanju bio kalendar iz rimskog doba i da kamenje treba da baca različitu senku u zavisnosti od godišnjeg doba. Ta ista legenda kaže i da je nekad bilo 4 kamena. U prošlosti su ga dosta obilazili tragači za zlatom, a postoji i priča da se iza ovih kamenova krila lokalna devojka bežeći pred Turcima koji su joj prethodno ubili oca. Ako se penjete na Tri Kamena, preporučujemo da svratite u obližnji manastir ')]='It is not known with certainty whether the 2.5 m tall “Stonehendge of Zaplanje” is a work of nature or of man. Many believe that a Roman watchtower, or even an entire settlement, once stood here. Given the magnificent view that stretches from Tri Kamena, the idea of a watchtower certainly makes sense. Various legends surround it, and the location is also commonly known as the Maiden Rock, the rock of Ostatovica (after the nearby village) or Three Sisters. It sits at about 900-1000 m altitude. One legend says that it was a calendar from Roman times, and that the stones are supposed to cast different shadows depending on the season. The same legend also says that there used to be four stones. In the past it was often visited by treasure hunters. There is also a story that, during the Ottoman rule, a local girl hid behind these stones, fleeing the Ottoman enforcers who had previously killed her father. If you are climbing to the Tri Kamena, we recommend that you also visit the nearby monastery ';
+SR_EN[normKey('Zavidince')]='Zavidince';
+SR_EN[normKey('- u pitanju je srednjevekovna zadužbina Mrnjavčevića, i dom drveta starog 700 godina.')]='- a medieval foundation of the powerful Mrnjavčević noble family, and home to a 700 years old tree.';
+
+/* pasus Kako stići — bez linkova, jedan čvor */
+SR_EN[normKey('Pođite ka najbližem izlazu iz Semča (jugozapad, u pravcu sela Ličje), i priključite se na put 134, kojim idete levo sve do skretanja za selo Ostatovica. Odatle vas čeka 500 m uspona peške. Staza do Tri Kamena je jasno obeležena i redovno se održava.')]='Head towards the nearest exit from Semče (southwest, towards the village of Ličje) and join road 134, which you should then follow to the left all the way to the entrance of the village of Ostatovica. From there, a 500 m climb on foot awaits you. The trail to Tri Kamena is clearly marked and regularly maintained.';
+
+/* naslov — ime lokaliteta ostaje isto, eksplicitno */
+SR_EN[normKey('Tri Kamena')]='Tri Kamena';
+
+var langPairs=[];
+function collectLang(){
+    langPairs=[];
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+    var n;
+    while((n=w.nextNode())){
+        var el=n.parentElement;
+        if(!el){continue}
+        var t=el.tagName;
+        if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'){continue}
+        if(el.id==='langBtn'){continue}
+        var key=normKey(n.nodeValue);
+        if(key&&SR_EN.hasOwnProperty(key)){
+            langPairs.push({node:n,sr:n.nodeValue,key:key});
+        }
+    }
+}
+function setLang(lang){
+    for(var i=0;i<langPairs.length;i++){
+        var lp=langPairs[i];
+        var v=lp.node.nodeValue;
+        var lead=(v.match(/^\s*/)||[''])[0];
+        var trail=(v.match(/\s*$/)||[''])[0];
+        var core;
+        if(lang==='en'){core=SR_EN[lp.key]}
+        else{core=String(lp.sr).replace(/^\s+/,'').replace(/\s+$/,'')}
+        if(core!==undefined){lp.node.nodeValue=lead+core+trail}
+    }
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    try{localStorage.setItem('aps_lang',(lang==='en')?'en':'sr')}catch(e){}
+    var b=document.getElementById('langBtn');
+    if(b){b.textContent=(lang==='en')?'SR':'EN'}
+}
+function toggleLang(){
+    var cur=(document.documentElement.lang==='en')?'en':'sr';
+    setLang(cur==='en'?'sr':'en');
+}
+function initLang(){
+    collectLang();
+    var saved=null;
+    try{saved=localStorage.getItem('aps_lang')}catch(e){}
+    if(saved==='en'){setLang('en')}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>

@@ -75,11 +75,21 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
 
+/* JEZIČKI PREKIDAČ */
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
+
+/* ZLATNI LINKOVI U TEKSTU */
+.info-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.info-text a:hover{color:white}
+
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -111,8 +121,6 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
@@ -120,6 +128,12 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="izleti-priroda-gljive.html">Planinarenje</a>
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
+
+    <div class="header-actions">
+    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+    <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
+</header>
 
 </header>
 
@@ -168,7 +182,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <section class="info-section">
     <div class="info-grid">
         <div>
-            <p class="info-text">Staza blagog uspona (sa 550 m na 800 m nadmorske visine), dugačka 2,5 km, sa postavljenim klupama i stolovima za odmor. Savršena za sve koji vole planinu ali ne mogu ili ne vole da planinare, kao i za osvežavajuće jutarnje ili zimske šetnje. Ili romantične, u sumrak &#128521;</p>
+            <p class="info-text">Staza blagog uspona (sa 550 m na 800 m nadmorske visine), dugačka 2,5 km, sa postavljenim klupama i stolovima za odmor. Savršena za sve koji vole planinu ali ne mogu ili ne vole da planinare, kao i za osvežavajuće jutarnje ili zimske šetnje. Ili romantične, u sumrak &#128521;. Na svom kraju, staza Kladanci se račva, levi krak vodi ka izletištu <a href="Gradište.html">Gradište</a>, a desna dalje ka <a href="rakos.html">Tri Lokve</a>, gde se okupljaju slobodni suvoplaninski konji. A ako nastavite sa usponom, čeka vas <a href="Straziste.html">šuma jorgovana, i dragulj Suve planine - Stražište</a>.</p>
 
             <h3 class="directions-title">Kako stići?</h3>
             <p class="directions-text">Do početka staze kao što vidite može i kolima, ali mi preporučujemo šetnju. Pođite ka centru Semča, na prvom skretanju desno nastavite ulicom Stanković Vladislava, i samo napred u pravcu Suve Planine.</p>
@@ -259,6 +273,91 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== DVOJEZIČNOST (SR / EN) ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim();}
+
+var SR_EN_RAW={
+// NAV
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain Biking and Bikepacking",
+
+// NASLOV STRANICE
+"Staza zdravlja Kladanci":"The Kladanci Trail",
+
+// KAKO STIĆI
+"Kako stići?":"How to get there?",
+"Do početka staze kao što vidite može i kolima, ali mi preporučujemo šetnju. Pođite ka centru Semča, na prvom skretanju desno nastavite ulicom Stanković Vladislava, i samo napred u pravcu Suve Planine.":"As you can see, you can reach the beginning of the trail by car, but we recommend walking. Head towards the centre of Semče, then at the first turning on the right continue along Stanković Vladislava street, and straight on towards Suva Planina.",
+
+// NAZAD I FOOTER
+"← Vrati se na početnu":"← Back to Home",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved."
+};
+
+var SR_EN={};
+for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+/* ===== GLAVNI PASUS — SA TRI LINKA, PO FRAGMENTIMA ===== */
+SR_EN[normKey('Staza blagog uspona (sa 550 m na 800 m nadmorske visine), dugačka 2,5 km, sa postavljenim klupama i stolovima za odmor. Savršena za sve koji vole planinu ali ne mogu ili ne vole da planinare, kao i za osvežavajuće jutarnje ili zimske šetnje. Ili romantične, u sumrak 😉. Na svom kraju, staza Kladanci se račva, levi krak vodi ka izletištu ')]= 'A gentle trail (starting at 550 m altitude, ending at 800 m altitude), 2.5 km long, with benches and tables for resting. Perfect for everyone who loves the mountain but cannot or does not like to hike, as well as for refreshing morning or winter walks. Or romantic ones, at dusk 😉. At its end, the Kladanci trail forks: the left branch leads to the picnic spot ';
+SR_EN[normKey(', a desna dalje ka ')]= ', while the right one continues toward ';
+SR_EN[normKey(', gde se okupljaju slobodni suvoplaninski konji. A ako nastavite sa usponom, čeka vas ')]= ', where the free-roaming horses of Suva Planina gather. And if you continue uphill, ';
+SR_EN[normKey('šuma jorgovana, i dragulj Suve planine - Stražište')]= 'a forest of lilacs and the gem of Suva Planina - Stražište';
+SR_EN[normKey('Gradište')]='Gradište';
+SR_EN[normKey('Tri Lokve')]='Tri Lokve';
+
+var langPairs=[];
+var langReady=false;
+
+function collectLang(){
+  langPairs=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='NOSCRIPT') return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('#langBtn')) return NodeFilter.FILTER_REJECT;
+      return SR_EN[normKey(n.nodeValue)]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  var n;
+  while((n=w.nextNode())){langPairs.push({node:n,sr:n.nodeValue,key:normKey(n.nodeValue)});}
+  langReady=true;
+}
+
+function setLang(lang){
+  try{
+    if(!langReady) collectLang();
+    langPairs.forEach(function(it){
+      var raw=it.node.nodeValue;
+      var lead=(raw.match(/^\s*/)||[''])[0];
+      var trail=(raw.match(/\s*$/)||[''])[0];
+      var val=(lang==='en')?(SR_EN[it.key]||it.key):it.key;
+      it.node.nodeValue=lead+val+trail;
+    });
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    var b=document.getElementById('langBtn');
+    if(b) b.textContent=(lang==='en')?'SR':'EN';
+    try{localStorage.setItem('aps_lang',lang);}catch(e){}
+  }catch(e){console.error('Lang switch error:',e);}
+}
+
+function toggleLang(){
+  setLang(document.documentElement.lang==='en'?'sr':'en');
+}
+
+function initLang(){
+  collectLang();
+  var saved=null;
+  try{saved=localStorage.getItem('aps_lang');}catch(e){}
+  if(saved==='en') setLang('en');
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>

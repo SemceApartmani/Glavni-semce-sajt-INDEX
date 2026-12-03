@@ -77,12 +77,19 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 /* ===== HAMBURGER (mobilni) ===== */
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
+/* zlatni link u pasusu directions-text (link ka Spomen kuca.html je u Opciji 2) */
+.directions-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.directions-text a:hover{color:white}
 
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -115,8 +122,6 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
@@ -125,6 +130,10 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
 
+<div class="header-actions">
+<button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+<button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+</div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -171,7 +180,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
         </div>
         <div>
             <p class="route-subtitle">Opcija 2: Staza Dragutina Matića</p>
-            <p class="directions-text">Druga opcija je pravo iz dvorišta rodne kuće lokalnog heroja, i najprepoznatljivijeg Solunca Dragutina Matića, u selu Kaletinac. Pa ako želite da spojite planinarenje s upoznavanjem istorijskog i kulturnog nasleđa, preporučujemo &#8222;Stazu Dragutina Matića&#8220; do Trema koju održava lokalno planinarsko društvo &#8222;Trem 1810&#8220;. Početni deo puta je isti kao u opciji 1, ali pre ulaska u Donji Dušnik skreće se desno ka selu Sopotnica, odakle ulica Braće Stojiljkovića vodi do Kaletinca. Iako će Google mape ponuditi opcije preko Šebeta ili Ovsinjinca kao brže, ne preporučujemo nijednu od ovih ruta zbog loših puteva. Početak same staze se nalazi u dvorištu Matićeve spomen-kuće i obeležen je.</p>
+            <p class="directions-text">Druga opcija je pravo iz dvorišta <a href="Spomen kuca.html">rodne kuće lokalnog heroja, i najprepoznatljivijeg Solunca Dragutina Matića</a>, u selu Kaletinac. Pa ako želite da spojite planinarenje s upoznavanjem istorijskog i kulturnog nasleđa, preporučujemo &#8222;Stazu Dragutina Matića&#8220; do Trema koju održava lokalno planinarsko društvo &#8222;Trem 1810&#8220;. Početni deo puta je isti kao u opciji 1, ali pre ulaska u Donji Dušnik skreće se desno ka selu Sopotnica, odakle ulica Braće Stojiljkovića vodi do Kaletinca. Iako će Google mape ponuditi opcije preko Šebeta ili Ovsinjinca kao brže, ne preporučujemo nijednu od ovih ruta zbog loših puteva. Početak same staze se nalazi u dvorištu Matićeve spomen-kuće i obeležen je.</p>
         </div>
     </div>
     <div class="routes-map-grid">
@@ -262,6 +271,82 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== SISTEM PREVODA — standardni blok ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim()}
+var SR_EN_RAW={
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain biking and bikepacking",
+"Uspon na Trem (1810 m)":"Ascent to Trem (1810 m)",
+"Kako stići?":"How to get there?",
+"Opcija 1: preko Gornjeg Dušnika":"Option 1: via Gornji Dušnik",
+"Opcija 2: Staza Dragutina Matića":"Option 2: The Hawkeye Trail",
+"← Vrati se na početnu":"← Back to homepage",
+"Miloša Obilića 16, selo Semče, 18245 Gadžin Han":"Miloša Obilića 16, village of Semče, 18245 Gadžin Han",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved."
+};
+var SR_EN={};for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+/* uvodni pasus — bez linkova, jedan ključ */
+SR_EN[normKey('Trem je „planinarski klasik“, kameniti vrh sa dramatičnim vertikalnim padom od 1000 m. S njega se pruža pogled na Staru Planinu i Midžor, Svrljiške planine, i celo Zaplanje. Zimski uspon na Trem jedna je od najmasovnijih planinarskih akcija u Srbiji i održava se krajem februara.')]='Trem is a hiking classic, a rocky summit with a dramatic vertical drop of 1000 m. From it stretches a view of the Balkan mountain and its highest peak,Midžor, the Svrljig mountains, and all of Zaplanje. The winter ascent to Trem is one of the largest mountaineering events in Serbia and takes place in late February.';
+
+/* Opcija 1 — pasus bez linkova, jedan ključ */
+SR_EN[normKey('Jedna opcija vodi od najbližeg izlaza iz Semča (jugozapad) gde se možete priključiti na put 134, kojim idete desno sve do Donjeg Dušnika. Na ulazu u D. Dušnik, skrećete desno ka Gornjem Dušniku, gde počinje staza ka Tremu preko Devojačkog groba.')]='One option leads from the nearest exit from Semče (southwest), where you can join road 134, which you then follow to the right all the way to Donji Dušnik. At the entrance to D. Dušnik, turn right towards Gornji Dušnik, where the trail to Trem via Devojački grob begins.';
+
+/* Opcija 2 — rečenica sa linkom ka Spomen kuca.html, rasečena po granicama <a> */
+SR_EN[normKey('Druga opcija je pravo iz dvorišta ')]='The second option starts right from where the ';
+SR_EN[normKey('rodne kuće lokalnog heroja, i najprepoznatljivijeg Solunca Dragutina Matića')]='local hero, the famous First World War veteran Dragutin Matić - Hawkeye';
+SR_EN[normKey(', u selu Kaletinac. Pa ako želite da spojite planinarenje s upoznavanjem istorijskog i kulturnog nasleđa, preporučujemo „Stazu Dragutina Matića“ do Trema koju održava lokalno planinarsko društvo „Trem 1810“. Početni deo puta je isti kao u opciji 1, ali pre ulaska u Donji Dušnik skreće se desno ka selu Sopotnica, odakle ulica Braće Stojiljkovića vodi do Kaletinca. Iako će Google mape ponuditi opcije preko Šebeta ili Ovsinjinca kao brže, ne preporučujemo nijednu od ovih ruta zbog loših puteva. Početak same staze se nalazi u dvorištu Matićeve spomen-kuće i obeležen je.')]=', in the village of Kaletinac. So if you want to combine hiking with exploring historical and cultural heritage, we recommend the Hawkeye Trail to Trem, maintained by the local hikers club “Trem 1810”. The first part of the route is the same as in Option 1, but before entering Donji Dušnik you need to turn right towards the village of Sopotnica, from where Braća Stojiljkovića street leads to Kaletinac. Although Google Maps will offer routes via Šebet or Ovsinjinac as faster, we do not recommend any of them due to poor roads. The beginning of the trail itself is located in the yard of the Hawkeye memorial house and is marked.';
+
+var langPairs=[];
+function collectLang(){
+    langPairs=[];
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+    var n;
+    while((n=w.nextNode())){
+        var el=n.parentElement;
+        if(!el){continue}
+        var t=el.tagName;
+        if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'){continue}
+        if(el.id==='langBtn'){continue}
+        var key=normKey(n.nodeValue);
+        if(key&&SR_EN.hasOwnProperty(key)){
+            langPairs.push({node:n,sr:n.nodeValue,key:key});
+        }
+    }
+}
+function setLang(lang){
+    for(var i=0;i<langPairs.length;i++){
+        var lp=langPairs[i];
+        var v=lp.node.nodeValue;
+        var lead=(v.match(/^\s*/)||[''])[0];
+        var trail=(v.match(/\s*$/)||[''])[0];
+        var core;
+        if(lang==='en'){core=SR_EN[lp.key]}
+        else{core=String(lp.sr).replace(/^\s+/,'').replace(/\s+$/,'')}
+        if(core!==undefined){lp.node.nodeValue=lead+core+trail}
+    }
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    try{localStorage.setItem('aps_lang',(lang==='en')?'en':'sr')}catch(e){}
+    var b=document.getElementById('langBtn');
+    if(b){b.textContent=(lang==='en')?'SR':'EN'}
+}
+function toggleLang(){
+    var cur=(document.documentElement.lang==='en')?'en':'sr';
+    setLang(cur==='en'?'sr':'en');
+}
+function initLang(){
+    collectLang();
+    var saved=null;
+    try{saved=localStorage.getItem('aps_lang')}catch(e){}
+    if(saved==='en'){setLang('en')}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>

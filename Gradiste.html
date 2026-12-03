@@ -56,6 +56,8 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background-color:#c
 /* ===== OPIS + MAPA ===== */
 .info-section{background:#0d3d2b;padding:70px 40px 80px 40px;scroll-margin-top:100px}
 .info-text{font-size:1.1rem;line-height:1.8;color:white}
+.directions-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.directions-text a:hover{color:white}
 .info-map{width:100%;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4);background:white}
 .info-map iframe{width:100%;height:420px;border:none;display:block}
 .intro-wrap{max-width:1080px;margin:0 auto}
@@ -82,11 +84,17 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
 
+/* JEZIČKI PREKIDAČ */
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
+
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -119,8 +127,6 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
@@ -128,6 +134,11 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="izleti-priroda-gljive.html">Planinarenje</a>
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
+
+    <div class="header-actions">
+    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+    <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -174,7 +185,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
         </div>
         <div>
             <p class="route-subtitle">Opcija 2: Pešačka tura</p>
-            <p class="directions-text">Ako &#382;elite da na putu do izleti&#353;ta u&#382;ivate u prirodi, preporu&#269;ujemo pe&#353;a&#269;ku turu na&#353;om stazom zdravlja Kladanci. Na kraju staze, put se ra&#269;va, a levi krak vodi ka Gradi&#353;tu.</p>
+            <p class="directions-text">Ako &#382;elite da na putu do izleti&#353;ta u&#382;ivate u prirodi, preporu&#269;ujemo pe&#353;a&#269;ku turu na&#353;om <a href="kladanci.html">stazom zdravlja Kladanci</a>. Na kraju staze, put se ra&#269;va, a levi krak vodi ka Gradi&#353;tu.</p>
         </div>
     </div>
 
@@ -268,6 +279,93 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== DVOJEZIČNOST (SR / EN) ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim();}
+
+var SR_EN_RAW={
+// NAV
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain Biking and Bikepacking",
+
+// NASLOV STRANICE
+"Gradište":"Gradište picnic spot",
+
+// OPIS
+"Sa Gradišta se pruža prelep pogled na sela pod planinom, mesto je sjajno za šetnju ili izlet, ali i bicikle, kroserice, i kvadove zbog svoje prostranosti. Ima klupa i prostora za sedenje i vatru, a tu su i lokalne znamenitosti Krst na Gradištu i Bela Lađa.":"From the Gradište there is a beautiful view of the villages below the mountain. It is a great spot for a walk or a picnic, but also for mountainbiking, dirt bikes, quads and jeeps, thanks to its open space. There are benches and room for seating and a fire and a grill, and the local attractions like the White Cross and the White Ship cabin, built during the lockdown of 2020.",
+
+// KAKO STIĆI
+"Kako stići?":"How to get there?",
+"Opcija 1: kroz Mali i Veliki Vrtop":"Option 1: via the Mali and Veliki Vrtop villages",
+"Zapadni izlaz iz Semča a onda kroz selo Mali Vrtop dospevate u Veliki Vrtop. Pred izlaz iz Velikog Vrtopa skrenite desno (na istok) ka Suvoj planini.":"Take the western exit from Semče and then, through the village of Mali Vrtop, you arrive in Veliki Vrtop. Before leaving Veliki Vrtop, turn right (eastwards) towards Suva Planina.",
+"Opcija 2: Pešačka tura":"Option 2: Walking tour",
+
+
+// NAZAD I FOOTER
+"← Vrati se na početnu":"← Back to Home",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved."
+};
+
+var SR_EN={};
+for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+/* Opcija 2 — rečenica sa linkom na stazu Kladanci, po fragmentima */
+SR_EN[normKey("Ako želite da na putu do izletišta uživate u prirodi, preporučujemo pešačku turu našom ")]="If you want to enjoy the nature on the way to the picnic spot, we recommend a walking tour along the ";
+SR_EN[normKey("stazom zdravlja Kladanci")]="Kladanci trail";
+SR_EN[normKey(". Na kraju staze, put se račva, a levi krak vodi ka Gradištu.")]=". At the end of the trail, the path forks, and the left branch leads to Gradište.";
+
+var langPairs=[];
+var langReady=false;
+
+function collectLang(){
+  langPairs=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='NOSCRIPT') return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('#langBtn')) return NodeFilter.FILTER_REJECT;
+      return SR_EN[normKey(n.nodeValue)]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  var n;
+  while((n=w.nextNode())){langPairs.push({node:n,sr:n.nodeValue,key:normKey(n.nodeValue)});}
+  langReady=true;
+}
+
+function setLang(lang){
+  try{
+    if(!langReady) collectLang();
+    langPairs.forEach(function(it){
+      var raw=it.node.nodeValue;
+      var lead=(raw.match(/^\s*/)||[''])[0];
+      var trail=(raw.match(/\s*$/)||[''])[0];
+      var val=(lang==='en')?(SR_EN[it.key]||it.key):it.key;
+      it.node.nodeValue=lead+val+trail;
+    });
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    var b=document.getElementById('langBtn');
+    if(b) b.textContent=(lang==='en')?'SR':'EN';
+    try{localStorage.setItem('aps_lang',lang);}catch(e){}
+  }catch(e){console.error('Lang switch error:',e);}
+}
+
+function toggleLang(){
+  setLang(document.documentElement.lang==='en'?'sr':'en');
+}
+
+function initLang(){
+  collectLang();
+  var saved=null;
+  try{saved=localStorage.getItem('aps_lang');}catch(e){}
+  if(saved==='en') setLang('en');
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>

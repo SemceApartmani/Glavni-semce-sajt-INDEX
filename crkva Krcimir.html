@@ -75,11 +75,21 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
 
+/* JEZIČKI PREKIDAČ */
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
+
+/* ZLATNI LINKOVI U TEKSTU */
+.info-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.info-text a:hover{color:white}
+
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -111,8 +121,6 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
@@ -120,6 +128,11 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="izleti-priroda-gljive.html">Planinarenje</a>
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
+
+    <div class="header-actions">
+    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+    <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -150,7 +163,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <section class="info-section">
     <div class="info-grid">
         <div>
-            <p class="info-text">Povlačeći se pred Turcima, patrijarh Arsenije IV Šakabenta je 1735. boravio ovde o &#269;emu postoji zapis na ulaznim vratima manje crkve (na slici desno). Natpis se jo&#353; uvek vidi, kao i delovi originalnog &#382;ivopisa iz 1629. godine. Postoje nagove&#353;taju da je na ovom mestu postojala crkva jo&#353; u 12. veku. U crkvi su sahranjeni borci iz Prvog srpskog ustanka, poginuli u borbama oko Niša, a 1841. bila je glavni “štab” ustanika u Zaplanjskoj buni 1841.  Sama crkva je izgrađena u 16. veku, na mestu starije crkve, verovatno iz 12. ili 13. veka.</p>
+            <p class="info-text">Povlačeći se pred Turcima, patrijarh Arsenije IV Šakabenta je 1735. boravio ovde o čemu postoji zapis na ulaznim vratima manje crkve. Natpis se još uvek vidi, kao i delovi originalnog živopisa iz 1629. godine. U crkvi su sahranjeni borci iz Prvog srpskog ustanka, poginuli u borbama oko Niša, a 1841. bila je glavni štab ustanika u Zaplanjskoj buni. Sama crkva je izgrađena u 16. veku, na mestu starije crkve, verovatno iz 12. ili 13. veka. Crkva je odlična usputna stanica na putu do izletišta <a href="Ropot.html">Ropot</a>.</p>
 
             <h3 class="directions-title">Kako stići?</h3>
             <p class="directions-text">Pođite ka najbližem izlazu iz Semča (jugozapad) i na prvom skretanju levo krenite ka selu Veliki Krčimir. Crkva se nalazi u južnom delu Velikog Krčimira. Nije daleko ni pešice.</p>
@@ -241,6 +254,86 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== DVOJEZIČNOST (SR / EN) ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim();}
+
+var SR_EN_RAW={
+// NAV
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain Biking and Bikepacking",
+
+// NASLOV STRANICE
+"Crkva sv. Vaznesenja Gospodnjeg":"The Church of the Holy Ascension",
+
+// KAKO STIĆI
+"Kako stići?":"How to get there?",
+"Pođite ka najbližem izlazu iz Semča (jugozapad) i na prvom skretanju levo krenite ka selu Veliki Krčimir. Crkva se nalazi u južnom delu Velikog Krčimira. Nije daleko ni pešice.":"Head towards the nearest exit from Semče (south-west) and at the first turn on the left, head towards the village of Veliki Krčimir. The church is located in the southern part of Veliki Krčimir. It is not far to get there on foot either.",
+
+// NAZAD I FOOTER
+"← Vrati se na početnu":"← Back to Home",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved."
+};
+
+var SR_EN={};
+for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+/* ===== GLAVNI PASUS — SA LINKOM NA ROPOT, PO FRAGMENTIMA ===== */
+SR_EN[normKey('Povlačeći se pred Turcima, patrijarh Arsenije IV Šakabenta je 1735. boravio ovde o čemu postoji zapis na ulaznim vratima manje crkve. Natpis se još uvek vidi, kao i delovi originalnog živopisa iz 1629. godine. U crkvi su sahranjeni borci iz Prvog srpskog ustanka, poginuli u borbama oko Niša, a 1841. bila je glavni štab ustanika u Zaplanjskoj buni. Sama crkva je izgrađena u 16. veku, na mestu starije crkve, verovatno iz 12. ili 13. veka. Crkva je odlična usputna stanica na putu do izletišta ')]= 'Retreating before the Ottoman forces after a failed rebellion, the Serbian Church leader Arsenije IV Šakabenta stayed here in 1735, as recorded in an inscription on the entrance doors of the smaller church. The inscription can still be seen, along with parts of the original frescoes from 1629. Fighters of the First Serbian Uprising killed in the battles around Niš (in the first decade of 19th century), are buried in the churchyard. In 1841 the church became the main headquarters of the rebels in the Zaplanje Uprising. The church itself was built in the 16th century, on the site of an older church, probably from the 12th or 13th century. The church is an excellent stop on the way to the picnic spot of ';
+
+var langPairs=[];
+var langReady=false;
+
+function collectLang(){
+  langPairs=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='NOSCRIPT') return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('#langBtn')) return NodeFilter.FILTER_REJECT;
+      return SR_EN[normKey(n.nodeValue)]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  var n;
+  while((n=w.nextNode())){langPairs.push({node:n,sr:n.nodeValue,key:normKey(n.nodeValue)});}
+  langReady=true;
+}
+
+function setLang(lang){
+  try{
+    if(!langReady) collectLang();
+    langPairs.forEach(function(it){
+      var raw=it.node.nodeValue;
+      var lead=(raw.match(/^\s*/)||[''])[0];
+      var trail=(raw.match(/\s*$/)||[''])[0];
+      var val=(lang==='en')?(SR_EN[it.key]||it.key):it.key;
+      it.node.nodeValue=lead+val+trail;
+    });
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    var b=document.getElementById('langBtn');
+    if(b) b.textContent=(lang==='en')?'SR':'EN';
+    try{localStorage.setItem('aps_lang',lang);}catch(e){}
+  }catch(e){console.error('Lang switch error:',e);}
+}
+
+function toggleLang(){
+  setLang(document.documentElement.lang==='en'?'sr':'en');
+}
+
+function initLang(){
+  collectLang();
+  var saved=null;
+  try{saved=localStorage.getItem('aps_lang');}catch(e){}
+  if(saved==='en') setLang('en');
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>

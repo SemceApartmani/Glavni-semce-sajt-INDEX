@@ -77,12 +77,21 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 /* ===== HAMBURGER (mobilni) ===== */
 .nav-toggle{display:none;background:transparent;border:2px solid #ccb083;color:#ccb083;font-size:1.5rem;line-height:1;border-radius:12px;padding:7px 14px;cursor:pointer}
 .nav-toggle:hover{background:#73724f;color:white}
+.lang-btn{background:transparent;border:2px solid #ccb083;color:#ccb083;padding:7px 16px;border-radius:25px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s ease;margin-left:10px}
+.lang-btn:hover{background:#ccb083;color:#0d3d2b}
+.header-actions{display:flex;align-items:center;gap:10px}
+/* zlatni linkovi — ovde ima linkova i u info-text i u directions-text */
+.info-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.info-text a:hover{color:white}
+.directions-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.directions-text a:hover{color:white}
 
 /* RESPONSIVE */
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
 .nav-toggle{display:block}
+.header-actions{gap:8px}
 .main-logo{width:60px;margin-bottom:0}
 /* meni kao spuštajuća ploča ispod headera */
 .site-header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d3d2b;box-shadow:0 12px 25px rgba(0,0,0,.4);max-height:0;overflow:hidden;padding:0 15px;transition:max-height .3s ease,padding .3s ease}
@@ -114,8 +123,6 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-
     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
@@ -123,6 +130,11 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="izleti-priroda-gljive.html">Planinarenje</a>
     <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
 </nav>
+
+<div class="header-actions">
+<button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+<button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+</div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -150,10 +162,10 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <section class="info-section">
     <div class="info-grid">
         <div>
-            <p class="info-text">Rako&#353; i Tri Lokve su proplanci Suve planine jako bogati vodom tako da je ovde najve&#263;a &#353;ansa da sretnete suvoplaninske slobodne konje i krave, a i pastire s ovcama. Tako&#273;e se koriste i kao izleti&#353;te a i omiljena su stanica ljubitelja kvadova, d&#382;ipova, bajkpekinga, i mauntinbajka u ovom kraju.</p>
+            <p class="info-text">Rako&#353; i Tri Lokve su proplanci Suve planine jako bogati vodom tako da je ovde najve&#263;a &#353;ansa da sretnete suvoplaninske slobodne konje i krave, a i pastire s ovcama. Tako&#273;e se koriste i kao izleti&#353;te a i omiljena su stanica ljubitelja kvadova, d&#382;ipova, bajkpekinga, kroserica i mauntinbajka u ovom kraju. Na putu do don lokacije možete proći stazom zdravlja <a href="kladanci.html">Kladanci</a>.</p>
 
             <h3 class="directions-title">Kako stići?</h3>
-            <p class="directions-text">Mapa koju vidite služi samo da prikaže opšti položaj lokacija. Dobar deo staze je isti kao za Stražišta, ali umesto skretanja ka Šangajskom vrhu, nastavljate pravo. Ukupna dužina je oko 23 km (tamo i natrag). Staza je savršena za brdski biciklizam, džipove, kvadove, ili kroserice.</p>
+            <p class="directions-text">Mapa koju vidite služi samo da prikaže opšti položaj lokacija. Dobar deo staze je isti kao za <a href="Straziste.html">Stražišta</a>, ali umesto skretanja ka Šangajskom vrhu, nastavljate pravo. Ukupna dužina je oko 23 km (tamo i natrag). Staza je savršena za brdski biciklizam, džipove, kvadove, ili kroserice.</p>
 
             
         </div>
@@ -242,6 +254,80 @@ window.addEventListener('load',function(){
     window.addEventListener('resize',function(){go(i)});
     go(0);
 });
+</script>
+
+<script>
+/* ===== SISTEM PREVODA — standardni blok ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim()}
+var SR_EN_RAW={
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain biking and Bikepacking",
+"Kako stići?":"How to get there?",
+"← Vrati se na početnu":"← Back to homepage",
+"Miloša Obilića 16, selo Semče, 18245 Gadžin Han":"Miloša Obilića 16, village of Semče, 18245 Gadžin Han",
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved."
+};
+var SR_EN={};for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+/* fragmenti — info-text, rečenica sa linkom ka kladanci.html */
+SR_EN[normKey('Rakoš i Tri Lokve su proplanci Suve planine jako bogati vodom tako da je ovde najveća šansa da sretnete suvoplaninske slobodne konje i krave, a i pastire s ovcama. Takođe se koriste i kao izletište a i omiljena su stanica ljubitelja kvadova, džipova, bajkpekinga, kroserica i mauntinbajka u ovom kraju. Na putu do don lokacije možete proći stazom zdravlja ')]='Rakoš and Tri Lokve are Suva planina clearings exceptionally rich in water, so this is where you have the best chance of meeting the free-roaming Suva planina horses and cows, as well as shepherds with their sheep. They are also used as a picnic spot and are a favourite stop for quads, jeeps, bikepacking, dirt biking and mountain biking enthusiasts in this area. On the way to this location you can walk down the ';
+SR_EN[normKey('Kladanci')]='Kladanci trail';
+
+/* fragmenti — directions-text, rečenica sa linkom ka Straziste.html */
+SR_EN[normKey('Mapa koju vidite služi samo da prikaže opšti položaj lokacija. Dobar deo staze je isti kao za ')]='The map you see only shows the general position of the locations. A good part of the trail is the same as for ';
+SR_EN[normKey('Stražišta')]='Stražišta';
+SR_EN[normKey(', ali umesto skretanja ka Šangajskom vrhu, nastavljate pravo. Ukupna dužina je oko 23 km (tamo i natrag). Staza je savršena za brdski biciklizam, džipove, kvadove, ili kroserice.')]=', but instead of turning towards Šangajski vrh, keep going straight. The total length is about 23 km (there and back). The trail is perfect for mountain biking, jeeps, quads, or dirt bikes.';
+
+/* naslov — ime lokaliteta ostaje isto, eksplicitno */
+SR_EN[normKey('Rakoš i Tri Lokve')]='Rakoš and Tri Lokve';
+
+var langPairs=[];
+function collectLang(){
+    langPairs=[];
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+    var n;
+    while((n=w.nextNode())){
+        var el=n.parentElement;
+        if(!el){continue}
+        var t=el.tagName;
+        if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'){continue}
+        if(el.id==='langBtn'){continue}
+        var key=normKey(n.nodeValue);
+        if(key&&SR_EN.hasOwnProperty(key)){
+            langPairs.push({node:n,sr:n.nodeValue,key:key});
+        }
+    }
+}
+function setLang(lang){
+    for(var i=0;i<langPairs.length;i++){
+        var lp=langPairs[i];
+        var v=lp.node.nodeValue;
+        var lead=(v.match(/^\s*/)||[''])[0];
+        var trail=(v.match(/\s*$/)||[''])[0];
+        var core;
+        if(lang==='en'){core=SR_EN[lp.key]}
+        else{core=String(lp.sr).replace(/^\s+/,'').replace(/\s+$/,'')}
+        if(core!==undefined){lp.node.nodeValue=lead+core+trail}
+    }
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    try{localStorage.setItem('aps_lang',(lang==='en')?'en':'sr')}catch(e){}
+    var b=document.getElementById('langBtn');
+    if(b){b.textContent=(lang==='en')?'SR':'EN'}
+}
+function toggleLang(){
+    var cur=(document.documentElement.lang==='en')?'en':'sr';
+    setLang(cur==='en'?'sr':'en');
+}
+function initLang(){
+    collectLang();
+    var saved=null;
+    try{saved=localStorage.getItem('aps_lang')}catch(e){}
+    if(saved==='en'){setLang('en')}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
 
 </body>
