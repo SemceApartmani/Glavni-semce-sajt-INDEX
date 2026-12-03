@@ -649,5 +649,221 @@ locModal.addEventListener('click',function(e){if(e.target===locModal){closeLoc()
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLoc()}});
 </script>
 
+<script>
+/* ===== DVOJEZIČNOST (SR / EN) ===== */
+function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim();}
+
+var SR_EN_RAW={
+// NAV
+"Apartmanski smeštaj":"Accommodation",
+"Tim bilding i proslave":"Team building & celebrations",
+"Avanture u prirodi":"Nature is calling",
+"Planinarenje":"Hiking",
+"Safari i brdski biciklizam":"Safari, Mountain Biking, Bikepacking",
+
+// HERO
+"Za ljubitelje prirode, gljiva i bilja":"For fans of nature, mushrooms and herbs",
+"Suva planina je puna iznenađenja: imamo poludivlje (ali prijateljski nastrojene) konje, uređena izletišta, stazu zdravlja, šumu jorgovana, vrganje, ramondu i retke planinske orhideje, i misteriozna Tri Kamena.":"Suva Planina is full of surprises: we have free-roaming (and friendly) horses, well-maintained and furnished picnic spots, a scenic walking trail, a forest of lilacs, porcini, rare mountain orchids, and the mysterious rock formations.",
+"Avantura vas čeka!":"Adventure awaits!",
+
+// LOKACIJE I GALERIJA
+"Lokacije za obilazak":"Sites to Visit",
+"Stražišta":"Stražišta watering hole",
+"Tri Kamena":"Tri Kamena rock formation",
+"Uspon na Trem":"A hike to Trem",
+"Kladanci":"Kladanci trail",
+"Ropot":"Ropot falls",
+"Šuma jorgovana":"Lilac forest",
+"Rakoš":"Rakoš picnic spot",
+"Gradište":"Gradište picnic spot",
+"Više o lokalitetu →":"More about the site →",
+
+// AVANTURE — NASLOVI
+"Avanture u prirodi Suve planine":"Adventures in the Suva Planina",
+"Druženje sa slobodnim konjima":"Meet the Free-Roaming Horses",
+"Izletišta":"Picnic Spots",
+"Pešačke ture":"Walking Tours",
+"Skupljanje gljiva i korisnog bilja":"Mushroom and Herb Picking",
+"Fotografija":"Nature Photography",
+"Zahtevnije ture":"Challenging Hikes",
+"Šuma kraj staze zdravlja Kladanci":"Forest by the Kladanci trail",
+"Staza jorgovana, uspon ka Stražištima":"The Lilac Trail, on the hike towards the Stražišta peak",
+
+// ZAŠTO MI
+"Zašto mi":"Why Us",
+"Održavamo teren":"We maintain the surroundings",
+"Aktivno održavamo i obeležavamo stazu Kladanci i delove uspona do Stražišta, kao i klupe i stolove.":"We actively maintain and mark the Kladanci trail and parts of the trail to Stražišta, as well as the benches and tables on some of the picnic spots.",
+"Poznajemo okolinu":"We know the area",
+"Dobro poznajemo okolinu, a ono što ne znamo, imamo koga u kraju da pitamo. Pružamo sve potrebne informacije, a možemo se dogovoriti i oko vođenja.":"We know the area well, and for whatever we do not know, there is always a local we know we can ask. We provide all the necessary information, and we can also arrange guided tours for you.",
+"Mapiramo okolinu za vas":"We map the area for you",
+"Naše mape staza i lokaliteta možete pogledati i pratiti putem Gugla i Wikiloca.":"You can view and follow our maps of trails and sites via Google Maps and Wikiloc.",
+"Naše mape →":"Our maps →",
+
+// POLAZNA TAČKA
+"Polazna tačka – Apartmani Petrović Semče":"Starting Point – Apartmani Petrović Semče",
+"Prostrano dvorište (3000 m²), idealno za sportske aktivnosti":"Large courtyard (3,000 m²), perfect for sports activities",
+"Besplatan parking (do 8 putničkih automobila)":"Free parking (up to 8 cars)",
+"Besplatan WiFi":"Free WiFi",
+"Baštenske klupe i stolovi za do 50 ljudi":"Garden benches and tables for up to 50 people",
+"Bazen 5 × 2,5 m":"Pool 5 × 2.5 m",
+"Roštilj i tanjirača":"BBQ and Griddle",
+"Kotlić":"Cauldron (kotlić)",
+"Ljuljaške, ležaljke, suncobrani i baštenski nameštaj":"Swings, sun loungers, umbrellas and garden furniture",
+"2 mašine za veš i 2 mašine za pranje suđa":"2 washing machines and 2 dishwashers",
+"2 šporeta s rernom":"2 Cooktops with Oven",
+"Više frižidera":"Multiple Refrigerators",
+"Više TV aparata, ravan ekran":"Multiple Flat-Screen TVs",
+"Boravak ljubimaca po dogovoru (pozovite nas)":"Pets welcome upon agreement (please call us first)",
+
+// CENA I KONTAKT
+"Cena":"Price",
+"Cena zavisi od broja učesnika i dužine trajanja događaja. Kontaktirajte nas i dogovorićemo se!":"The price depends on the number of participants and the duration of the event. Contact us and we will work something out!",
+"Kontakt":"Contact",
+"Napomena:":"Note:",
+"Ne obezbeđujemo prevoz niti hranu, a vođenje na lokacije u okolini se doplaćuje.":"We do not provide transport or food, and guiding to nearby sites is charged extra.",
+"← Vrati se na početnu":"← Back to Home",
+
+// FOOTER
+"© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved.",
+
+// MARKERI NA MAPI — NASLOVI (modal)
+"Staza zdravlja Kladanci":"Kladanci Trail",
+"Bara na Stražištima":"The Watering Hole at Stražišta",
+"Rakoš i Tri Lokve":"Rakoš and Tri Lokve picnic spots",
+"Crkva Sv. Luke u Donjem Dragovlju":"Church of St. Luke, Donje Dragovlje",
+"Crkva sv. Vaznesenja Gospodnjeg":"Church of the Holy Ascension",
+"Manastir Zavidince":"Zavidince Monastery",
+"Spomen kuća Dragutina Matića":"Dragutin Matić (aka Hawkeye) Memorial House",
+
+// MARKERI NA MAPI — OPISI (modal)
+"Izletište pored Ropota, reke koja iznenadno nestaje.":"A picnic spot next to Ropot, the river that suddenly disappears.",
+"Staza blagog uspona od 550 na 800 m, dugačka 2,5 km, sa klupama i stolovima za odmor i izlet.":"A gentle trail, starting at the altitude of 550 m and ending at 800 m, 2.5 km long, with benches and tables along it for rest and picnics.",
+"Izletište sa prelepim pogledom na sela pod planinom i s lokalnom atrakcijom, vikendicom Bela Lađa.":"A picnic spot with a beautiful view of the villages below the mountain and a local attraction, the White Ship cabin, built during the lockout in 2020.",
+"Divlja lepota Suve planine i prilika da upoznate zaplanjske poludivlje konje.":"The wild beauty of Suva Planina and a chance to meet the free-roaming horses of Zaplanje.",
+"Izletišta na proplancima i najveća šansa da sretnete slobodne konje i krave Suve planine.":"Picnic spots on the clearings and the best chance to encounter the free horses and cows of Suva Planina.",
+"Planinarski klasik — kameniti vrh od 1810 m sa vertikalnim padom od 1000 m i pogledom na celu jugoistočnu Srbiju.":"A hiking classic — a rocky peak at 1810 m with a 1000 m vertical drop and a view over all of south-eastern Serbia.",
+"Zaplanjski Stounhendž — misteriozna kamena formacija o kojoj kruže legende.":"The Stonehenge of Southeast Serbia — a mysterious rock formation surrounded by myths and legends.",
+"Retki vertikalni natpisi na staroslovenskom i zanimljiva priča iz doba Osmanske vlasti.":"Rare vertical Old Church Slavonic inscriptions and an interesting story from the Ottoman era.",
+"Zapis patrijarha Arsenija IV Šakabente iz 1735. i stecište ustanika u 19. veku.":"A written record from 1735 and a gathering place of anti-Ottoman rebels in the 19th century.",
+"Zadužbina Mrnjavčevića iz 1367., sa dudom-zapisom starim 700 godina i lekovitim izvorom.":"Founded by the most powerful noble family in later medieval Serbian kingdom in 1367, with a 700-year-old mulberry tree and a spring.",
+"Rodna kuća 'Oka Sokolovog', heroja I svetskog rata i najprepoznatljivijeg lica srpske pešadije.":"The birth house of 'Hawkeye', a hero of the First World War and the most recognisable face of the Serbian infantry.",
+"Vaša baza za sve avanture na Suvoj planini — smeštaj u srcu Zaplanja, u selu Semče.":"Your base for all adventures on Suva Planina — accommodation in the heart of the Zaplanje region, in the village of Semče."
+};
+
+var SR_EN={};
+for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+/* ===== PASUSI SA HIPERLINKOVIMA — PO FRAGMENTIMA (rasečeni po <a> tagovima) ===== */
+
+/* Konji */
+SR_EN[normKey('U Zaplanju se praktikuje "sampas” - stoka se u rano proleće pusti na ispašu i praktično nema nikakvan kontakt sa vlasnicima dok ne dođu hladniji dani, kada vlasnici izađu na proplanke da stoku vrate kući. Rezultat su (polu)divlji konji i krave Suve planine. Prizor kada se okupe na pojilima je veličanstven. Ne plaše ih ljudi, prijateljski su raspoloženi i ima ih barem stotinak - samo ne pokušavajte da ih jašete. Najveće pojilo je ')]='In Zaplanje, in early spring, horse- and cattle-farmers release their animals into the forest and the animals have practically no contact with the owners until the colder days, when the owners bring them back home. The result is are the free-roaming horses and cows of Suva Planina. The sight of them gathering at the watering holes is magnificent. They are not afraid of people, they are friendly and there are at least a hundred of them - just do not try to ride or catch them. The largest watering hole is';
+SR_EN[normKey(" (tj. Tri Lokve), ali pravi dragulj je ")]="(i.e. Tri Lokve), but the real gem is";
+SR_EN[normKey("bara na Stražištima")]="the pond at Stražišta";
+SR_EN[normKey(". Stražišta su dva planinska vrha (Malo Stražište na 1647 m i Golemo Stražište 1708 m) ispod kojih se u kasno proleće napravi velika bara u obliku srca, jako popularna među lokalnim živim svetom.")]=". Stražišta are two mountain peaks (the Lesser Stražište at 1647 m and the Greater Stražište at 1708 m) below which, in late spring, a large heart-shaped pond forms, very popular among the local wildlife.";
+
+/* Izletišta */
+SR_EN[normKey("Većina lokacija za izlet na Suvoj planini su u stvari ledine pored već postojećih vikendica. Vlasnici vikendica održavaju izletišta, a svi su dobrodošli. Najpopularnija lokacija je ")]="Most picnic locations on Suva Planina are actually meadows next to existing cabins. The owners maintain the picnic spots, and everyone is welcome. The most popular location is";
+SR_EN[normKey(", jer se tu na pojilu okupljaju poludivlji konji Zaplanja, ali tu su i ")]=", because the free-roaming horses of Zaplanje gather there at the watering hole, but there are also";
+SR_EN[normKey(", i nekoliko čistina kraj ")]=", and several clearings near";
+SR_EN[normKey("staze zdravlja Kladanci")]="the Kladanci trail";
+
+/* Pešačke ture */
+SR_EN[normKey("Suva planina nudi opcije za sve nivoe pešačenja. Možete početi lagano sa našom ")]="Suva Planina offers options for hikers, regardless of their fitness. You can start easy with our";
+SR_EN[normKey("stazom zdravlja Kladanci")]="Kladanci trail";
+SR_EN[normKey(". Odatle možete nastaviti do izletišta ")]=". From there you can continue to the picnic spot";
+SR_EN[normKey(", krenuti na malo izazovnije putešestvije do ")]=", head out on slightly more challenging journeys to";
+SR_EN[normKey(", ili u planinarsku avanturu do ")]=", or go on a mountaineering adventure to";
+
+/* Gljive i bilje */
+SR_EN[normKey("Gljivarska društva vole Suvu planinu zbog fantastičnih divljih vrganja (sasvim malo je dovoljno da znatno poboljša ukus pasulja), bukovača i lisičarki. Za one koji se razumeju u korisno bilje tu su sremuš, kantarion, žalfija, jagorčevina, kopriva. A za ljubitelje cveća tu su retka Natalijina ramonda, ")]="Mushroom hunting clubs love Suva Planina for its fantastic wild porcini (just a little is enough to greatly improve the taste of bean stew), oyster mushrooms, and chanterelles. For those versed in useful herbs there's wild garlic, St John's wort, sage, primrose and nettle. And for flower lovers there is the rare Natalija's ramonda,";
+SR_EN[normKey("čitava šuma divljeg jorgovana")]="an entire forest of wild lilacs";
+SR_EN[normKey(", i više vrsta planinskih orhideja, od kojih su neke endemske - ali nemojte ih brati, samo fotografije!")]=", and several species of mountain orchids, some of which are endemic - please do not pick them, photos only!";
+
+/* Fotografija */
+SR_EN[normKey("Bilo da volite da fotografišete ")]="Whether you like photographing";
+SR_EN[normKey("pejsaže koji oduzimaju dah")]="breathtaking landscapes";
+SR_EN[normKey(", divlji svet, ruralne scene ili ")]=", wildlife, rural scenes or";
+SR_EN[normKey("jedinstvene mistične kamene formacije")]="unique mystical rock formations";
+SR_EN[normKey(", Suva planina je pravo mesto za vas.")]=", Suva Planina is the right place for you.";
+
+/* Zahtevnije ture */
+SR_EN[normKey("Za ljubitelje prirode koji su u dobroj kondiciji, preporučujemo uspone do ")]="For nature lovers in good shape, we recommend hikes to";
+SR_EN[normKey(" (preko šume jorgovana) ili ")]="(via the lilac forest) or";
+
+var langPairs=[];
+var langReady=false;
+
+function collectLang(){
+  langPairs=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='NOSCRIPT') return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('#langBtn')) return NodeFilter.FILTER_REJECT;
+      return SR_EN[normKey(n.nodeValue)]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  var n;
+  while((n=w.nextNode())){langPairs.push({node:n,sr:n.nodeValue,key:normKey(n.nodeValue)});}
+  langReady=true;
+}
+
+function setLang(lang){
+  try{
+    if(!langReady) collectLang();
+    langPairs.forEach(function(it){
+      var raw=it.node.nodeValue;
+      var lead=(raw.match(/^\s*/)||[''])[0];
+      var trail=(raw.match(/\s*$/)||[''])[0];
+      var val=(lang==='en')?(SR_EN[it.key]||it.key):it.key;
+      it.node.nodeValue=lead+val+trail;
+    });
+    document.documentElement.lang=(lang==='en')?'en':'sr';
+    var b=document.getElementById('langBtn');
+    if(b) b.textContent=(lang==='en')?'SR':'EN';
+    /* modal na mapi — osveži tekst ako je otvoren */
+    if(typeof openMarkerBtn!=='undefined'&&openMarkerBtn&&typeof locModal!=='undefined'&&locModal.classList.contains('open')){
+      locTitle.textContent=openMarkerBtn.dataset.title;
+      locText.textContent=openMarkerBtn.dataset.text;
+      if(lang==='en'){
+        var t=SR_EN[normKey(openMarkerBtn.dataset.title)];
+        var x=SR_EN[normKey(openMarkerBtn.dataset.text)];
+        if(t) locTitle.textContent=t;
+        if(x) locText.textContent=x;
+      }
+    }
+    try{localStorage.setItem('aps_lang',lang);}catch(e){}
+  }catch(e){console.error('Lang switch error:',e);}
+}
+
+function toggleLang(){
+  setLang(document.documentElement.lang==='en'?'sr':'en');
+}
+
+function initLang(){
+  collectLang();
+  var saved=null;
+  try{saved=localStorage.getItem('aps_lang');}catch(e){}
+  if(saved==='en') setLang('en');
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
+
+/* ===== PREVOD TEKSTA U MODALU MAPE (kad se klikne marker na EN verziji) ===== */
+var openMarkerBtn=null;
+document.querySelectorAll('.map-marker').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    openMarkerBtn=btn;
+    if(document.documentElement.lang==='en'){
+      var t=SR_EN[normKey(btn.dataset.title)];
+      var x=SR_EN[normKey(btn.dataset.text)];
+      if(t) locTitle.textContent=t;
+      if(x) locText.textContent=x;
+    }
+  });
+});
+</script>
+
 </body>
 </html>

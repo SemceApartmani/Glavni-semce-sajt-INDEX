@@ -88,6 +88,10 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background-color:#c
 .obilazak-slika{max-width:600px;margin:0 auto;border-radius:25px;overflow:hidden;box-shadow:0 8px 25px rgba(13,61,43,.35)}
 .obilazak-slika img{width:100%;height:350px;object-fit:cover;display:block}
 .obilazak-caption{background:#0d3d2b;color:#ffffff;padding:20px 25px;text-align:center;font-size:1.05rem;line-height:1.7}
+.obilazak-caption a{color:#ccb083;font-weight:700;text-decoration:underline}
+.obilazak-caption a:hover{color:white}
+.txt-link{color:#ccb083;font-weight:700;text-decoration:underline}
+.txt-link:hover{color:white}
 @media (max-width:950px){
 .aktivnosti{padding:50px 20px 60px 20px}
 .obilazak-item summary{padding:16px 18px;font-size:1.1rem}
@@ -416,7 +420,7 @@ body{overflow-x:hidden}
         </div>
     </div>
     <div class="gal-block">
-        <h3 class="galerija-subtitle">Organizovani uspon na Golemo Stražište i ručak, jun 2025</h3>
+        <h3 class="galerija-subtitle">Organizovani uspon na <a class="txt-link" href="Straziste.html">Golemo Stražište</a> i ručak, jun 2025</h3>
         <div class="gal-carousel">
             <div class="gal-slides">
                 <div class="gal-slide"><img src="Ekipa2.jpg" alt="Uspon na Golemo Stražište – planinarska ekipa" loading="lazy"></div>
@@ -520,7 +524,7 @@ body{overflow-x:hidden}
             <div class="obilazak-body">
                 <div class="obilazak-slika">
                     <img src="Avanture u prirodi.jpg" alt="Avanture u prirodi Suve planine" loading="lazy">
-                    <div class="obilazak-caption">U zavisnosti od fizičke spremnosti preporučujemo laganu šetnju stazom zdravlja Kladanci, piknik na Gradištu, druženje s poludivljim konjima dublje u planini, ili uspon do Tri Kamena.</div>
+                    <div class="obilazak-caption">U zavisnosti od fizičke spremnosti preporučujemo laganu šetnju <a href="kladanci.html">stazom zdravlja Kladanci</a>, piknik na <a href="Gradiste.html">Gradištu</a>, <a href="izleti-priroda-gljive.html">druženje s poludivljim konjima</a> dublje u planini, ili uspon do <a href="tri kamena.html">Tri Kamena</a>.</div>
                 </div>
             </div>
         </details>
@@ -550,7 +554,7 @@ body{overflow-x:hidden}
             <div class="obilazak-body">
                 <div class="obilazak-slika">
                     <img src="Kultura.jpg" alt="Kultura i istorija – znamenitosti Zaplanja" loading="lazy">
-                    <div class="obilazak-caption">Zaplanje ima zadužbinu Mrnjavčevića i rodnu kuću najprepoznatljivijeg heroja Prvog Sv. rata, kao i još nekoliko zanimljivih lokaliteta.</div>
+                    <div class="obilazak-caption">Zaplanje ima <a href="crkva Krcimir.html">zadužbinu Mrnjavčevića</a> i rodnu kuću <a href="Spomen kuca.html">najprepoznatljivijeg heroja Prvog sv. rata</a>, kao i još nekoliko zanimljivih lokaliteta.</div>
                 </div>
             </div>
         </details>
@@ -691,7 +695,7 @@ var SR_EN_RAW={
 "Najlepši selfiji":"Best selfies",
 "U bašti imamo i puno cveća koje s ljubavlju održavamo, kao što vidite – na fotografijama fale samo vaša nasmejana lica. A tu su i domaće jabuke, kruške i dunje.":"Our garden is full of flowers we lovingly tend — as you can see, only your smiling faces are missing from the photos. There are also homegrown apples, pears and quinces.",
 "Avanture u prirodi":"Nature adventures",
-"U zavisnosti od fizičke spremnosti preporučujemo laganu šetnju stazom zdravlja Kladanci, piknik na Gradištu, druženje s poludivljim konjima dublje u planini, ili uspon do Tri Kamena.":"Depending on your fitness level, we recommend a leisurely walk along the Kladanci trail, a picnic at Gradište, meeting the semi-wild horses deeper in the mountain, or a climb to Tri Kamena.",
+"U zavisnosti od fizičke spremnosti preporučujemo laganu šetnju stazom zdravlja Kladanci, piknik na Gradištu, druženje s poludivljim konjima dublje u planini, ili uspon do Tri Kamena.":"Depending on your fitness level, we recommend a leisurely walk along the Kladanci trail, a picnic at Gradište, meeting the free-roaming horses deeper in the mountain, or a climb to Tri Kamena.",
 "Safari":"Safari",
 "Za strastvene mauntin bajkere, fanove motokrosa, kvada ili džipova, tu je staza Suva planina koja prati greben planine i duga je oko 28 km.":"For passionate mountain bikers, motocross, quad or jeep fans, there is the Suva planina trail that follows the mountain ridge for around 28 km.",
 "Planinarenje":"Hiking",
@@ -748,6 +752,26 @@ var SR_EN_RAW={
 
 var SR_EN={};
 for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+/* Avanture u prirodi — rečenica sa linkovima, po fragmentima */
+SR_EN[normKey("U zavisnosti od fizičke spremnosti preporučujemo laganu šetnju ")]="Depending on your fitness level, we recommend a leisurely walk along the ";
+SR_EN[normKey("stazom zdravlja Kladanci")]="Kladanci trail";
+SR_EN[normKey(", piknik na ")]=", a picnic at ";
+SR_EN[normKey("Gradištu")]="Gradište";
+SR_EN[normKey("druženje s poludivljim konjima")]="meeting the semi-wild horses";
+SR_EN[normKey(" dublje u planini, ili uspon do ")]="deeper in the mountain, or a climb to ";
+SR_EN[normKey("Tri Kamena")]="Tri Kamena";
+
+/* Kultura i istorija — rečenica sa linkovima, po fragmentima */
+SR_EN[normKey("Zaplanje ima ")]="Zaplanje has a ";
+SR_EN[normKey("zadužbinu Mrnjavčevića")]="chruch built by mediaval nobility";
+SR_EN[normKey(" i rodnu kuću ")]=", the birthplace of the ";
+SR_EN[normKey("najprepoznatljivijeg heroja Prvog sv. rata")]="most recognizable hero of the First World War";
+SR_EN[normKey(", kao i još nekoliko zanimljivih lokaliteta.")]=", and several other interesting sites.";
+
+/* Podnaslov galerije — uspon na Golemo Stražište, po fragmentima */
+SR_EN[normKey("Organizovani uspon na ")]="Organized climb to the ";
+SR_EN[normKey("Golemo Stražište")]="Golemo Stražište peak";
+SR_EN[normKey(" i ručak, jun 2025")]="and lunch, June 2025";
 
 var langPairs=[];
 var langReady=false;
