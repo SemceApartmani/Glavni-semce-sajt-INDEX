@@ -554,7 +554,7 @@ body{overflow-x:hidden}
             <div class="obilazak-body">
                 <div class="obilazak-slika">
                     <img src="Kultura.jpg" alt="Kultura i istorija – znamenitosti Zaplanja" loading="lazy">
-                    <div class="obilazak-caption">Zaplanje ima <a href="crkva Krcimir.html">zadužbinu Mrnjavčevića</a> i rodnu kuću <a href="Spomen kuca.html">najprepoznatljivijeg heroja Prvog sv. rata</a>, kao i još nekoliko zanimljivih lokaliteta.</div>
+                    <div class="obilazak-caption">Zaplanje ima <a href="Zavidince.html">zadužbinu Mrnjavčevića</a> i rodnu kuću <a href="Spomen kuca.html">najprepoznatljivijeg heroja Prvog sv. rata</a>, kao i još nekoliko zanimljivih lokaliteta.</div>
                 </div>
             </div>
         </details>
@@ -650,8 +650,21 @@ document.querySelectorAll('.gal-carousel').forEach(function(carousel){
     carousel.addEventListener('mouseenter',function(){clearInterval(auto);});
     carousel.addEventListener('mouseleave',function(){auto=setInterval(function(){move(1);},6000);});
     var tsX=0,teX=0;
-    carousel.addEventListener('touchstart',function(e){tsX=e.changedTouches[0].screenX;});
+        carousel.addEventListener('touchstart',function(e){tsX=e.changedTouches[0].screenX;});
     carousel.addEventListener('touchend',function(e){teX=e.changedTouches[0].screenX;if(tsX-teX>50)move(1);else if(teX-tsX>50)move(-1);});
+
+    /* svaki karusel uvek kreće od prve slike — i kod vraćanja iz back-forward keša */
+    window.addEventListener('pageshow',function(e){
+        clearInterval(auto);
+        idx=0;
+        upd();
+        auto=setInterval(function(){move(1);},6000);
+    });
+
+    /* rotacija staje dok je tab u pozadini */
+    document.addEventListener('visibilitychange',function(){
+        if(document.hidden){clearInterval(auto)}else{auto=setInterval(function(){move(1);},6000)}
+    });
 });
 </script>
 
