@@ -96,12 +96,11 @@ ius:0 0 8px 8px;text-align:center;pointer-events:none}
 .map-section{background:#0d3d2b;padding:10px 30px 60px 30px}
 .map-wrap{position:relative;max-width:1100px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(13,61,43,.35)}
 .map-wrap img{display:block;width:100%;height:auto}
-.map-marker{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(13,61,43,.9);border:3px solid #ccb083;color:white;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s ease;padding:0;line-height:1}
-.map-marker:hover{transform:scale(1.2);background:#73724f}
-.map-marker.home{background:#73724f;border:3px solid #0d3d2b;color:#ccb083}
-.map-marker.home:hover{background:#0d3d2b;color:white}
-.map-marker.church{background:rgba(13,61,43,.9);border:3px solid #ccb083;color:#e6c86e}
-.map-marker.church:hover{background:#73724f}
+.map-marker{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#ffffff;border:3px solid #0d3d2b;color:#0d3d2b;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s ease;padding:0;line-height:1}
+.map-marker:hover{transform:scale(1.2);background:#ccb083}
+.map-marker.home{background:#ffffff;border:3px solid #0d3d2b;color:#0d3d2b}
+.map-marker.home:hover{background:#ccb083;color:#0d3d2b}
+.map-marker.church{background:#ffffff;border:3px solid #0d3d2b;color:#0d3d2b}
 
 /* ===== MODAL ZA LOKACIJU ===== */
 .loc-modal{display:none;position:fixed;z-index:3000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:25px}
@@ -321,68 +320,68 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
             data-title="Ropot"
             data-img="Ropot slika (1).jpg"
             data-text="Izletište pored Ropota, reke koja iznenadno nestaje."
-            data-link="Ropot.html">1</button>
+            data-link="Ropot.html">&#128167;</button>
 
         <button class="map-marker" style="left:43%;top:43%"
             data-title="Staza zdravlja Kladanci"
             data-img="Staza slika (3).jpg"
             data-text="Staza blagog uspona od 550 na 800 m, dugačka 2,5 km, sa klupama i stolovima za odmor i izlet."
-            data-link="kladanci.html">2</button>
+            data-link="kladanci.html">&#128694;</button>
 
         <button class="map-marker" style="left:38.5%;top:32%"
             data-title="Gradište"
             data-img="Gradiste slika (1).jpg"
             data-text="Izletište sa prelepim pogledom na sela pod planinom i s lokalnom atrakcijom, vikendicom Bela Lađa."
-            data-link="Gradiste.html">3</button>
+            data-link="Gradiste.html">&#9973;</button>
 
         <button class="map-marker" style="left:55.5%;top:35%"
             data-title="Bara na Stražištima"
             data-img="Strazista slika (1).jpg"
             data-text="Divlja lepota Suve planine i prilika da upoznate zaplanjske poludivlje konje."
-            data-link="Straziste.html">4</button>
+            data-link="Straziste.html">&#128153;</button>
 
         <button class="map-marker" style="left:75.5%;top:23%"
             data-title="Rakoš i Tri Lokve"
             data-img="Rakos (1).jpg"
             data-text="Izletišta na proplancima i najveća šansa da sretnete slobodne konje i krave Suve planine."
-            data-link="rakos.html">5</button>
+            data-link="rakos.html">&#128052</button>
 
         <button class="map-marker" style="left:12%;top:5.5%"
             data-title="Uspon na Trem"
             data-img="Trem (1).jpeg"
             data-text="Planinarski klasik — kameniti vrh od 1810 m sa vertikalnim padom od 1000 m i pogledom na celu jugoistočnu Srbiju."
-            data-link="Trem.html">6</button>
+            data-link="Trem.html">&#9968;</button>
 
         <button class="map-marker" style="left:75%;top:87.5%"
             data-title="Tri Kamena"
             data-img="Tri kamena slika (14).jpg"
             data-text="Zaplanjski Stounhendž — misteriozna kamena formacija o kojoj kruže legende."
-            data-link="tri kamena.html">7</button>
+            data-link="tri kamena.html">&#129704;</button>
 
         <!-- istorija i kultura -->
         <button class="map-marker church" style="left:12%;top:25%"
             data-title="Crkva Sv. Luke u Donjem Dragovlju"
             data-img="Crkva dragovlje.png"
             data-text="Retki vertikalni natpisi na staroslovenskom i zanimljiva priča iz doba Osmanske vlasti."
-            data-link="Crkva dragovlje.html">8</button>
+            data-link="Crkva dragovlje.html">&#9962;</button>
 
         <button class="map-marker church" style="left:48%;top:57%"
             data-title="Crkva sv. Vaznesenja Gospodnjeg"
             data-img="Crkva Krčimir slika (1).jpg"
             data-text="Zapis patrijarha Arsenija IV Šakabente iz 1735. i stecište ustanika u 19. veku."
-            data-link="crkva Krcimir.html">9</button>
+            data-link="crkva Krcimir.html">&#9962;</button>
 
         <button class="map-marker church" style="left:65.5%;top:83%"
             data-title="Manastir Zavidince"
             data-img="Zavidince (1).jpg"
             data-text="Zadužbina Mrnjavčevića iz 1367., sa dudom-zapisom starim 700 godina i lekovitim izvorom."
-            data-link="Zavidince.html">10</button>
+            data-link="Zavidince.html">&#128065;</button>
 
         <button class="map-marker church" style="left:30%;top:19.5%"
             data-title="Spomen kuća Dragutina Matića"
             data-img="Matic0.png"
             data-text="Rodna kuća 'Oka Sokolovog', heroja I svetskog rata i najprepoznatljivijeg lica srpske pešadije."
-            data-link="Spomen kuca.html">11</button>
+            data-link="Spomen kuca.html">&#129413</button>
 
         <!-- apartmani -->
         <button class="map-marker home" style="left:38%;top:51%"
@@ -621,8 +620,20 @@ window.addEventListener('load',function(){
         startAuto();
     },{passive:true});
 
-    window.addEventListener('resize',function(){go(i)});
+     window.addEventListener('resize',function(){go(i)});
     go(0);
+
+    /* karusel uvek kreće od prve slike — i kod vraćanja iz back-forward keša */
+    window.addEventListener('pageshow',function(e){
+        stopAuto();
+        go(0);
+        startAuto();
+    });
+
+    /* rotacija staje dok je tab u pozadini */
+    document.addEventListener('visibilitychange',function(){
+        if(document.hidden){stopAuto()}else{startAuto()}
+    });
 });
 
 /* ===== MODAL ZA LOKACIJE NA MAPI ===== */
