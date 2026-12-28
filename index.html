@@ -77,9 +77,11 @@ function toggleNav(){
     document.getElementById('mainNav').classList.toggle('nav-open');
 }
 /* zatvori meni kad se klikne bilo koji link u njemu */
-document.querySelectorAll('#mainNav a').forEach(function(a){
-    a.addEventListener('click',function(){
-        document.getElementById('mainNav').classList.remove('nav-open');
+document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('#mainNav a').forEach(function(a){
+        a.addEventListener('click', function(){
+            document.getElementById('mainNav').classList.remove('nav-open');
+        });
     });
 });
 </script>
@@ -417,19 +419,19 @@ h1{font-size:1.8rem}.slogan{font-size:1.05rem}
 
     <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">☰</button>
 
-         <div class="nav-dropdown">
+<nav id="mainNav">
+    <div class="nav-dropdown">
         <a href="#section-3">Aktivnosti</a>
-          <div class="dropdown-menu">
+        <div class="dropdown-menu">
             <a href="tim-bilding.html">Tim bilding i proslave</a>
             <a href="izleti-priroda-gljive.html">Avanture u prirodi</a>
             <a href="Safari_Biciklizam_Stranica.html">Safari i biciklizam</a>
-            </div>
         </div>
-</div>
-        <a href="#section-4">Utisci</a>
-        <a href="#section-5">Cene</a>
-        <a href="#section-6">Kontakt</a>
-    </nav>
+    </div>
+    <a href="#section-4">Utisci</a>
+    <a href="#section-5">Cene</a>
+    <a href="#section-6">Kontakt</a>
+</nav>
 
     <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
 </header>
