@@ -417,14 +417,12 @@ h1{font-size:1.8rem}.slogan{font-size:1.05rem}
 
     <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">☰</button>
 
-    <nav id="mainNav">
-        <a href="#section-1">O nama</a>
-        <a href="#section-2">Sadržaj</a>
-     <div class="nav-dropdown">
+         <div class="nav-dropdown">
         <a href="#section-3">Aktivnosti</a>
           <div class="dropdown-menu">
             <a href="tim-bilding.html">Tim bilding i proslave</a>
             <a href="izleti-priroda-gljive.html">Avanture u prirodi</a>
+            <a href="Safari_Biciklizam_Stranica.html">Safari i biciklizam</a>
             </div>
         </div>
         <a href="#section-4">Utisci</a>
@@ -996,6 +994,7 @@ SR_EN[normKey("Aktivnosti")]="Activities";
 SR_EN[normKey("Utisci")]="Guest Reviews";
 SR_EN[normKey("Cene")]="Prices";
 SR_EN[normKey("Tim bilding i proslave")]="Team building & celebrations";
+SR_EN[normKey("Safari i biciklizam")]="Safari and mountainbike";
 SR_EN[normKey("2 mašine za veš i 2 mašine za pranje suđa")]="2 washing machines and 2 dishwashers";
 SR_EN[normKey("Baštenske klupe i stolovi za do 50 ljudi")]="Garden benches and tables for up to 50 people";
 SR_EN[normKey("Saznaj više →")]="Learn more →";
@@ -1128,6 +1127,18 @@ function moveSlide(dir){
     upd();
 }
 var auto=setInterval(function(){moveSlide(1);},5000);
+/* hero karusel uvek kreće od prve slike — i kod vraćanja iz back-forward keša */
+window.addEventListener('pageshow',function(e){
+    clearInterval(auto);
+    slideIndex=0;
+    upd();
+    auto=setInterval(function(){moveSlide(1);},5000);
+});
+
+/* rotacija staje dok je tab u pozadini */
+document.addEventListener('visibilitychange',function(){
+    if(document.hidden){clearInterval(auto)}else{auto=setInterval(function(){moveSlide(1);},5000)}
+});
 document.querySelector('.carousel-container').addEventListener('mouseenter',function(){clearInterval(auto);});
 document.querySelector('.carousel-container').addEventListener('mouseleave',function(){auto=setInterval(function(){moveSlide(1);},5000);});
 var tsX=0,teX=0;
