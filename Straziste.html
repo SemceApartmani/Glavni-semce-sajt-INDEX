@@ -6,13 +6,13 @@
 <title>Bara na Stražištima – Suva planina | Apartmani Petrović Semče</title>
 <meta name="description" content="U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika — pojilo za slobodne suvoplaninske konje i krave. Bajkoviti pejzaži, retki cvetovi i divlje životinje na Suvoj planini.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://apartmanisuvaplanina.com/bara-na-strazistima">
+<link rel="canonical" href="https://apartmanisuvaplanina.com/Straziste.html">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apartmani Petrović Semče">
 <meta property="og:title" content="Bara na Stražištima – Suva planina">
 <meta property="og:description" content="Srcasta bara koja se svakog maja formira ispod Stražišta — pojilo za slobodne konje i krave, sa bajkovitim pejzažima i retkim cvećem.">
-<meta property="og:url" content="https://apartmanisuvaplanina.com/bara-na-strazistima">
+<meta property="og:url" content="https://apartmanisuvaplanina.com/Straziste.html">
 <meta property="og:image" content="https://apartmanisuvaplanina.com/2.png">
 <meta property="og:locale" content="sr_RS">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Srcasta bara koja se svakog maja formira ispod Stražišta — pojilo za slobodne konje i krave, sa bajkovitim pejzažima i retkim cvećem.">
 <meta name="twitter:image" content="https://apartmanisuvaplanina.com/2.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TouristAttraction","name":"Bara na Stražištima","description":"U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika koja postaje pojilo za slobodne suvoplaninske konje i krave. Preporuka: poseta u drugoj polovini maja ili u junu.","url":"https://apartmanisuvaplanina.com/bara-na-strazistima","address":{"@type":"PostalAddress","addressLocality":"Semče","addressRegion":"Gadžin Han","addressCountry":"RS"}}
+{"@context":"https://schema.org","@type":"TouristAttraction","name":"Bara na Stražištima","description":"U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika koja postaje pojilo za slobodne suvoplaninske konje i krave. Preporuka: poseta u drugoj polovini maja ili u junu.","url":"https://apartmanisuvaplanina.com/Straziste.html","address":{"@type":"PostalAddress","addressLocality":"Semče","addressRegion":"Gadžin Han","addressCountry":"RS"}}
 </script>
 <style>
 
@@ -55,18 +55,41 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background-color:#c
 
 /* ===== OPIS + MAPA ===== */
 .info-section{background:#0d3d2b;padding:70px 40px 80px 40px;scroll-margin-top:100px}
-.info-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;max-width:1080px;margin:0 auto;align-items:start}
+.info-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;max-width:1080px;margin:35px auto 0 auto;align-items:start}
 .info-text{font-size:1.1rem;line-height:1.8;color:white}
 .info-map{width:100%;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4);background:white}
 .info-map iframe{width:100%;height:420px;border:none;display:block}
 .info-credit{padding:8px 12px;background:white}
 .info-credit a{color:#4C8C2B;font-size:11px;line-height:16px;text-decoration:none}
 .info-credit span{color:#777;font-size:11px;line-height:16px}
-.directions-title{font-size:1.4rem;color:#ccb083;font-weight:700;margin-top:35px}
+.directions-title{font-size:1.4rem;color:#ccb083;font-weight:700;margin-top:45px;text-align:center}
+.intro-wrap{max-width:1080px;margin:0 auto}
+.info-text + .info-text{margin-top:16px}
+.route-subtitle{font-size:1.15rem;color:#ccb083;font-weight:700;margin-bottom:15px}
+.route-meta{display:flex;flex-wrap:wrap;gap:10px 12px;margin:0 0 18px 0}
+.route-meta span{font-size:.95rem;color:white;background:rgba(204,176,131,.15);border:1px solid rgba(204,176,131,.4);border-radius:20px;padding:5px 14px}
+.route-meta strong{color:#ccb083;font-weight:700}
+.etape{margin-top:25px;border-top:1px solid rgba(204,176,131,.3);padding-top:18px}
+.etape-title{font-size:1.05rem;color:#ccb083;font-weight:700;margin-bottom:12px}
+.etape-list{list-style:none;counter-reset:etapa}
+.etape-list li{counter-increment:etapa;position:relative;padding-left:38px;font-size:1rem;line-height:1.6;color:white;margin-bottom:10px}
+.etape-list li::before{content:counter(etapa);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#ccb083;color:#0d3d2b;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
 .directions-text{font-size:1.05rem;line-height:1.8;color:white}
 .warning-text{font-size:1.05rem;line-height:1.8;color:#e6c86e;font-weight:700;margin-top:12px}
 .back-home{display:inline-block;color:#ccb083;font-size:1.15rem;font-weight:700;text-decoration:underline;margin-top:30px}
 .back-home-wrap{text-align:center;max-width:1080px;margin:0 auto}
+/* ===== ETAPE — svetla sekcija ===== */
+.etape-section{background:#ccb083;padding:55px 40px 60px 40px}
+.etape-section .etape-wrap{max-width:1080px;margin:0 auto}
+.etape-section .etape{margin-top:0;border-top:none;padding-top:0}
+.etape-section .etape-title{font-size:1.4rem;color:#0d3d2b;text-align:center;margin-bottom:25px}
+.etape-section .etape-list{columns:2;column-gap:45px}
+.etape-section .etape-list li{color:#0d3d2b;border-top:1px solid rgba(13,61,43,.25);padding:14px 0 14px 38px;margin-bottom:0;break-inside:avoid}
+.etape-section .etape-list li::before{top:14px;background:#0d3d2b;color:#ccb083}
+.etape-section .back-home{color:#0d3d2b}
+.etape-section .etape-list li .etapa-name{display:block;font-weight:700}
+.etape-section .etape-list li .etapa-len{display:block;font-weight:400;font-size:.92rem;margin-top:2px}
+.etape-section .etape-list li .etapa-vis{display:block;font-weight:400;font-size:.92rem;margin-top:2px}
 
 /* FOOTER */
 footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
@@ -108,11 +131,19 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 /* tekst + mapa */
 .info-section{padding:50px 20px 60px 20px}
 .info-grid{grid-template-columns:1fr;gap:30px}
+.info-grid{text-align:center}
+.route-meta{justify-content:center}
+.info-map{text-align:left}
+.etape-section{padding:40px 20px 45px 20px}
+.etape-section .etape-list{columns:1}
+.etapa-name{display:block;font-weight:700}
+.etapa-len,.etapa-vis{display:block;font-size:.92rem}
 .info-text{font-size:1rem;line-height:1.7}
 .directions-text{font-size:1rem;line-height:1.7}
 .warning-text{font-size:1rem;line-height:1.7}
 .info-map iframe{height:290px}
 .page-title{font-size:1.8rem}
+
 }
 
 </style>
@@ -127,7 +158,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
     <a href="izleti-priroda-gljive.html">Avanture u prirodi</a>
-    <a href="izleti-priroda-gljive.html">Planinarenje</a>
+    <a href="Planinarenje.html">Planinarenje</a>
     <a href="Safari_Biciklizam_Stranica.html">Safari i brdski biciklizam</a>
 </nav>
 
@@ -157,6 +188,9 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
             <div class="gal-slide"><img src="Jorgovani (5).jpeg" alt="Bara na Stražištima – planinsko cveće"></div>
             <div class="gal-slide"><img src="Strazista slika (3).jpg" alt="Bara na Stražištima – pojilo za životinje"></div> 
             <div class="gal-slide"><img src="Jorgovani (7).jpeg" alt="Bara na Stražištima – planinsko cveće"></div>
+            <div class="gal-slide"><img src="Jorgovani (1).jpeg" alt="Bara na Stražištima – planinsko cveće"></div>
+            <div class="gal-slide"><img src="Jorgovani (3).jpeg" alt="Bara na Stražištima – planinsko cveće"></div>
+            <div class="gal-slide"><img src="Jorgovani (6).jpeg" alt="Bara na Stražištima – planinsko cveće"></div>
         </div>
         <button class="gal-nav gal-prev" id="galPrev" aria-label="Prethodna slika">&#10094;</button>
         <button class="gal-nav gal-next" id="galNext" aria-label="Sledeća slika">&#10095;</button>
@@ -164,28 +198,114 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
     <div class="strip-dots" id="galDots"></div>
 </section>
 
-<!-- ====== OPIS + MAPA ====== -->
+<!-- ====== OPIS + RUTA ====== -->
 <section class="info-section">
-    <div class="info-grid">
-        <div>
-            <p class="info-text">U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika koja postaje pojilo za slobodne suvoplaninske konje i krave, kao i druge životinje. Rastu i retki cvetovi, npr. Natalijina ramonda i više vrsta planinskih orhideja. 
+    <div class="intro-wrap">
+        <p class="info-text">U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika koja postaje pojilo za slobodne suvoplaninske konje i krave, kao i druge životinje. Rastu i retki cvetovi, npr. Natalijina ramonda i više vrsta planinskih orhideja. 
 Ipak nije sve u krajnjem cilju - uspon do Stražišta vodi kroz prelepe šume, uključujući i "šumu jorgovana" koju vidite na slikama, i vidike od kojih zastaje dah.</p>
 
-            <p class="info-text">Preporučujemo da posetite Stražišta u drugoj polovini maja ili u junu.</p>
-
-            <h3 class="directions-title">Kako stići?</h3>
-            <p class="directions-text">Mapa ispod služi samo da prikaže opšti položaj lokacija. Staza iz Semča ka Stražištima se održava i obeležena je (prvih 2,5 km staze pokriva lagana staza <a href="kladanci.html">Kladanci</a>). Ukupna dužina je oko 22 km (tamo i natrag).</p>
-            <p class="warning-text">Upozorenje: Uspon nije nimalo lak!</p>
-
-            
-        </div>
-        <div class="info-map">
-            <iframe frameBorder="0" scrolling="no" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=205776008&elevation=on&images=on&maptype=H" width="600" height="500" title="Wikiloc staza: Semče – Stražišta"></iframe>
-            <div class="info-credit"><span>Powered by&nbsp;</span><a target="_blank" href="https://www.wikiloc.com">Wikiloc</a></div>
-              </div>
+        <p class="info-text">Preporučujemo da posetite Stražišta u drugoj polovini maja ili u junu.</p>
     </div>
-    <div class="back-home-wrap">
-        <a href="index.html" class="back-home">&#8592; Vrati se na početnu</a>
+
+    <div class="intro-wrap">
+        <h3 class="directions-title">Kako stići?</h3>
+    </div>
+
+    <div class="info-grid">
+        <div>
+            <div class="route-meta">
+                <span><strong>Težina uspona:</strong> Veoma zahtevan!</span>
+                <span><strong>Razdaljina:</strong> 17,6 km</span>
+                <span><strong>Visinska razlika:</strong> 1175 m</span>
+            </div>
+            <p class="directions-text">Glavna staza iz Semča ka Stražištima se održava i obeležena je (prvih 2,5 km staze pokriva lagana staza Kladanci). 
+Ovaj uspon nudi više opcija:
+1. Možete ići smerom prikazanim na mapi: strmijem na usponu a ravnijem pri silasku. 
+2. Zatim možete obrnutim smerom, koji je posebno dobar ako imate terensko vozilo kojim možete stići do podnožja Šangajskog vrha i tako skratiti put. 
+3. Treća opcija je povratak istim putem kojim ste došli, dakle sa Stražišta nazad preko Crnog Bučja (smer prikazan na mapi) 
+4. Četvrta opcija bi bio smer suprotan prikazanom na mapi, dakle vraćate se sa Stražišta prvo do Šangajskog vrha. 
+Poslednja opcija je najduža: oko 23 km, dok su prve tri oko 17,6 km
+U slučaju da su sama Stražišta prevelik izazov, na usponu ima nekoliko zgodnih stanica na kojima možete sesti da odmorite i napravite čudesne panoramske fotografije - vidite etape ispod.
+Ako ste krenuli ka Šangajskom vrhu ali ste se predomislili po pitanju uspona: dan nije propao! Možete da nastavite po ravnom do izletišta <a href="rakos.html">Tri Lokve</a> i upoznate slobodne konje tamo. 
+Ako imate mogućnost da koristite neko motorno vozilo (uključujući i putnički automobil pod uslovom da nije sasvim nizak), savetujemo da skratite put tako što ćete se odvesti do početka staze <a href="kladanci.html">Kladanci</a>.</p>
+</div>
+
+        <div class="info-map">
+            <!-- OPRAVA: zameni XXXXXXXX stvarnim Wikiloc id brojem -->
+            <iframe frameBorder="0" scrolling="no" loading="lazy" src="https://www.wikiloc.com/wikiloc/embedv2.do?id=303152658&elevation=on&images=on&maptype=H" width="600" height="500" title="Wikiloc staza"></iframe>
+            <div class="info-credit"><span>Powered by&nbsp;</span><a target="_blank" rel="noopener" href="https://www.wikiloc.com">Wikiloc</a></div>
+        </div>
+    </div>
+    </div>
+    <div class="intro-wrap">
+        <p class="warning-text">Imajte u vidu da su ove instrukcije i mape opšte - ne preduzimajte uspone samostalno i bez vodiča ako već ne poznajete stazu. Mapa služi pre svega da prikaže opšti položaj lokacija, ne garantujemo da će staze uvek biti savršeno prohodne. Obavezno se informišite o vremenskim prilikama i najboljim planinarskim praksama. Lokalno stanovništvo pije vodu sa izvora pored planinarskih staza, ali ne možemo garantovati potpuno za njihovu bakteriološku ispravnost.</p>
+    </div>
+</section>
+
+    <!-- ====== ETAPE ====== -->
+<section class="etape-section">
+    <div class="etape-wrap">
+        <p class="etape-title">Etape</p>
+        <ul class="etape-list">
+            <li>
+                <strong class="etapa-name">Apartmani Petrović - odmorište na početku staze Kladanci</strong>
+                <span class="etapa-len">2 km puta pogodnog za putnička vozila</span>
+                <span class="etapa-vis">uspon 168 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">od prvog do poslednjeg odmorišta na stazi Kladanci</strong>
+                <span class="etapa-len">1 km staze za terenska vozila i pešake</span>
+                <span class="etapa-vis">uspon 142 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">poslednje odmorište na stazi Kladanci - zaravan Bačevište i Limena Kuća</strong>
+                <span class="etapa-len">1,2 km pešačke staze</span>
+                <span class="etapa-vis">uspon 135 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Limena Kuća - Vrtopski izvor i vidikovac Promka</strong>
+                <span class="etapa-len">900 m planinarske staze kroz Šumu Jorgovana</span>
+                <span class="etapa-vis">uspon 274 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Vrtopski izvor - Crno Bučje</strong>
+                <span class="etapa-len">800 m planinarske staze</span>
+                <span class="etapa-vis">uspon 139 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Crno Bučje - Golemo Stražište</strong>
+                <span class="etapa-len">2,5 km planinarske staze</span>
+                <span class="etapa-vis">uspon 275 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Golemo Stražište - Bara na Stražištima</strong>
+                <span class="etapa-len">700 m planinarske staze nizbrdo</span>
+                <span class="etapa-vis">pad 66 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Bara na Stražištima - Malo Stražište</strong>
+                <span class="etapa-len">500 m planinarske staze</span>
+                <span class="etapa-vis">uspon 22 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Malo Stražište - Šangajski vrh</strong>
+                <span class="etapa-len">1,5 km planinarske staze nizbrdo</span>
+                <span class="etapa-vis">pad 165 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">Šangajski vrh - staza Kladanci</strong>
+                <span class="etapa-len">4,3 km staze za terenska vozila i pešake</span>
+                <span class="etapa-vis">pad 640 m</span>
+</li>
+            <li>
+                <strong class="etapa-name">povratak u Apartmane Petrović</strong>
+                <span class="etapa-len">2,6 km</span>
+                <span class="etapa-vis">pad 311 m</span>
+</li>
+        </ul>
+        <div class="back-home-wrap">
+            <a href="index.html" class="back-home">&#8592; Vrati se na početnu</a>
+        </div>
     </div>
 </section>
 
@@ -279,19 +399,112 @@ var SR_EN_RAW={
 "← Vrati se na početnu":"← Back to homepage",
 "Miloša Obilića 16, selo Semče, 18245 Gadžin Han":"Miloša Obilića 16, village of Semče, 18245 Gadžin Han",
 "© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved.",
-"Stražišta i šuma jorgovana":"Stražišta and the lilac forest",
+"Stražišta i šuma jorgovana":"Stražišta and the Lilac forest",
 "Preporučujemo da posetite Stražišta u drugoj polovini maja ili u junu.":"We recommend visiting Stražišta in the second half of May or in June.",
-"Upozorenje: Uspon nije nimalo lak!":"Warning: The ascent is not easy at all!"
+
+/* RUTE — meta red */
+"Težina uspona:":"Difficulty:",
+"Veoma zahtevan!":"Very demanding!",
+"Razdaljina:":"Distance:",
+"Visinska razlika:":"Elevation gain:",
+"17,6 km":"17.6 km",
+"1175 m":"1175 m",
+
+/* ETAPE */
+"Etape":"Stages",
+"Apartmani Petrović - odmorište na početku staze Kladanci":"Apartmani Petrović - first rest stop on the Kladanci trail",
+"2 km puta pogodnog za putnička vozila":"2 km of road suitable for passenger cars",
+"uspon 168 m":"elevation gain 168 m",
+"od prvog do poslednjeg odmorišta na stazi Kladanci":"from the first to the last rest stop on the Kladanci trail",
+"1 km staze za terenska vozila i pešake":"1 km of trail for off-road vehicles and hikers",
+"uspon 142 m":"elevation gain 142 m",
+"poslednje odmorište na stazi Kladanci - zaravan Bačevište i Limena Kuća":"last rest stop on the Kladanci trail - Bačevište plateau and Tin House",
+"1,2 km pešačke staze":"1.2 km hiking trail",
+"uspon 135 m":"elevation gain 135 m",
+"Limena Kuća - Vrtopski izvor i vidikovac Promka":"Tin House - Vrtop spring and Promka viewpoint",
+"900 m planinarske staze kroz Šumu Jorgovana":"900 m hiking trail through the Lilac forest",
+"uspon 274 m":"elevation gain 274 m",
+"Vrtopski izvor - Crno Bučje":"Vrtop spring - Crno Bučje",
+"800 m planinarske staze":"800 m hiking trail",
+"uspon 139 m":"elevation gain 139 m",
+"Crno Bučje - Golemo Stražište":"Crno Bučje - Golemo Stražište",
+"2,5 km planinarske staze":"2.5 km hiking trail",
+"uspon 275 m":"elevation gain 275 m",
+"Golemo Stražište - Bara na Stražištima":"Golemo Stražište - Stražišta Pond",
+"700 m planinarske staze nizbrdo":"700 m hiking trail downhill",
+"pad 66 m":"elevation loss 66 m",
+"Bara na Stražištima - Malo Stražište":"Stražišta Pond - Malo Stražište",
+"500 m planinarske staze":"500 m hiking trail",
+"uspon 22 m":"elevation gain 22 m",
+"Malo Stražište - Šangajski vrh":"Malo Stražište - Šangajski vrh",
+"1,5 km planinarske staze nizbrdo":"1.5 km hiking trail downhill",
+"pad 165 m":"elevation loss 165 m",
+"Šangajski vrh - staza Kladanci":"Šangajski vrh - Kladanci trail",
+"4,3 km staze za terenska vozila i pešake":"4.3 km of trail for off-road vehicles and hikers",
+"pad 640 m":"elevation loss 640 m",
+"povratak u Apartmane Petrović":"return to Apartmani Petrović",
+"2,6 km":"2.6 km",
+"pad 311 m":"elevation loss 311 m"
+
 };
 var SR_EN={};for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
 
-/* prvi info-text pasus — nema linkova, jedan ključ (prelaz u novi red normKey pretvara u razmak) */
-SR_EN[normKey('U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika koja postaje pojilo za slobodne suvoplaninske konje i krave, kao i druge životinje. Rastu i retki cvetovi, npr. Natalijina ramonda i više vrsta planinskih orhideja. Ipak nije sve u krajnjem cilju - uspon do Stražišta vodi kroz prelepe šume, uključujući i "šumu jorgovana" koju vidite na slikama, i vidike od kojih zastaje dah.')]='In the valley below the peaks of Malo (1674 m altitude) and Golemo Stražište (1708 m altitude), every year in May a heart-shaped pond forms, becoming a watering hole for the free-roaming Suva planina horses and cattle, as well as other animals. Rare flowers grow here as well, like the iconic ramonda flower and several species of mountain orchids. Yet it is not all about the final destination - the ascent to Stražišta leads through beautiful forests, including the "lilac forest" you can see in the pictures, and viewpoints that take your breath away.';
-
-/* fragmenti — directions-text, rečenica sa linkom ka kladanci.html */
-SR_EN[normKey('Mapa ispod služi samo da prikaže opšti položaj lokacija. Staza iz Semča ka Stražištima se održava i obeležena je (prvih 2,5 km staze pokriva lagana staza ')]='The map below only shows the general position of the locations. The trail from Semče towards Stražišta is maintained and marked (the first 2.5 km of the trail is covered by the gentle ascent of the ';
+/* ===== directions-text (linkovi ka Tri Lokve i Kladanci) — po fragmentima ===== */
+SR_EN[normKey('Glavna staza iz Semča ka Stražištima se održava i obeležena je (prvih 2,5 km staze pokriva lagana staza Kladanci). Ovaj uspon nudi više opcija: 1. Možete ići smerom prikazanim na mapi: strmijem na usponu a ravnijem pri silasku. 2. Zatim možete obrnutim smerom, koji je posebno dobar ako imate terensko vozilo kojim možete stići do podnožja Šangajskog vrha i tako skratiti put. 3. Treća opcija je povratak istim putem kojim ste došli, dakle sa Stražišta nazad preko Crnog Bučja (smer prikazan na mapi) 4. Četvrta opcija bi bio smer suprotan prikazanom na mapi, dakle vraćate se sa Stražišta prvo do Šangajskog vrha. Poslednja opcija je najduža: oko 23 km, dok su prve tri oko 17,6 km U slučaju da su sama Stražišta prevelik izazov, na usponu ima nekoliko zgodnih stanica na kojima možete sesti da odmorite i napravite čudesne panoramske fotografije - vidite etape ispod. Ako ste krenuli ka Šangajskom vrhu ali ste se predomislili po pitanju uspona: dan nije propao! Možete da nastavite po ravnom do izletišta ')]='The main trail from Semče to Stražišta is maintained and marked (the first 2.5 km is covered by the gentle Kladanci trail). This ascent offers several options: 1. You can take the direction shown on the map: steeper on the way up and flatter on the descent. 2. Or take it in the opposite direction, which is especially good if you have an off-road vehicle to reach the foot of Šangajski vrh and thus shorten the trip. 3. The third option is to return the same way you came, i.e. from Stražišta back via Crno Bučje (the direction shown on the map). 4. The fourth option would be the direction opposite to the one on the map, i.e. returning from Stražišta first to Šangajski vrh. The last option is the longest: about 23 km, while the first three are all about 17.6 km. If Stražišta itself is too tough of a challenge, there are several convenient stops on the ascent where you can sit down to rest and take wonderful panoramic photos - see the stages below for some ideas. If you set off towards Šangajski vrh but changed your mind about the ascent: the day is not wasted! You can continue on the flat to the ';
+SR_EN[normKey('Tri Lokve')]='Tri Lokve';
+SR_EN[normKey(' i upoznate slobodne konje tamo. Ako imate mogućnost da koristite neko motorno vozilo (uključujući i putnički automobil pod uslovom da nije sasvim nizak), savetujemo da skratite put tako što ćete se odvesti do početka staze ')]=' picnic spot and meet the free-roaming horses there. If you have access to a motor vehicle (including a passenger car, as long as it is not very low), we suggest shortening the trip by driving to the start of the ';
 SR_EN[normKey('Kladanci')]='Kladanci trail';
-SR_EN[normKey('). Ukupna dužina je oko 22 km (tamo i natrag).')]='). The total length of the ascent to Stražišta is about 22 km (there and back).';
+
+/* ===== PREVOD META PODATAKA I ALT TEKSTOVA ===== */
+var META_SR={
+  title:"Bara na Stražištima – Suva planina | Apartmani Petrović Semče",
+  desc:"U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika — pojilo za slobodne suvoplaninske konje i krave. Bajkoviti pejzaži, retki cvetovi i divlje životinje na Suvoj planini.",
+  ogTitle:"Bara na Stražištima – Suva planina",
+  ogDesc:"Srcasta bara koja se svakog maja formira ispod Stražišta — pojilo za slobodne konje i krave, sa bajkovitim pejzažima i retkim cvećem."
+};
+var META_EN={
+  title:"Stražišta and the Lilac forest – Suva planina | Apartmani Petrović Semče",
+  desc:"In the valley below the peaks of Malo (1674 m) and Golemo Stražište (1708 m), a heart-shaped pond forms every May — a watering place for the free-roaming Suva planina horses and cattle. Enchanting landscapes, rare flowers and wildlife on Suva planina.",
+  ogTitle:"Stražišta and the lilac forest – Suva planina",
+  ogDesc:"A heart-shaped pond that forms every May below Stražišta — a watering hole for free-roaming horses and cattle, with enchanting landscapes and rare flowers."
+};
+var ALT_EN={
+"Bara na Stražištima – pejzaž":"Pond at Stražišta – landscape",
+"Bara na Stražištima – jorgovani":"Pond at Stražišta – lilacs",
+"Bara na Stražištima – srcasta bara":"Pond at Stražišta – heart-shaped pond",
+"Bara na Stražištima – slobodni konji":"Pond at Stražišta – free-roaming horses",
+"Staza jorgovana Suva planina":"Lilac trail, Suva planina",
+"Bara na Stražištima – planinsko cveće":"Pond at Stražišta – mountain flowers",
+"Bara na Stražištima – pojilo za životinje":"Pond at Stražišta – watering hole for wild animals"
+};
+function setMeta(lang){
+  var en=(lang==='en');
+  var m=en?META_EN:META_SR;
+  document.title=m.title;
+  var tags=[
+    ['meta[name="description"]',m.desc],
+    ['meta[property="og:title"]',m.ogTitle],
+    ['meta[property="og:description"]',m.ogDesc],
+    ['meta[name="twitter:title"]',m.ogTitle],
+    ['meta[name="twitter:description"]',m.ogDesc]
+  ];
+  for(var t=0;t<tags.length;t++){
+    var e=document.querySelector(tags[t][0]);
+    if(e){e.setAttribute('content',tags[t][1])}
+  }
+  document.querySelectorAll('img[alt]').forEach(function(img){
+    if(!img.getAttribute('data-alt-sr')){img.setAttribute('data-alt-sr',img.getAttribute('alt'))}
+    var sr=img.getAttribute('data-alt-sr');
+    img.setAttribute('alt',en?(ALT_EN[sr]||sr):sr);
+  });
+}
+
+/* prvi info-text pasus — nema linkova, jedan ključ (prelaz u novi red normKey pretvara u razmak) */
+SR_EN[normKey('U dolini ispod vrhova Malo (1674 mnv) i Golemo Stražište (1708 mnv) svake godine u maju se formira bara srcastog oblika koja postaje pojilo za slobodne suvoplaninske konje i krave, kao i druge životinje. Rastu i retki cvetovi, npr. Natalijina ramonda i više vrsta planinskih orhideja. Ipak nije sve u krajnjem cilju - uspon do Stražišta vodi kroz prelepe šume, uključujući i "šumu jorgovana" koju vidite na slikama, i vidike od kojih zastaje dah.')]='In the valley below the peaks of Malo (1674 m altitude) and Golemo Stražište (1708 m altitude), every year in May a heart-shaped pond forms, becoming a watering hole for the free-roaming Suva planina horses and cattle, as well as other animals. Rare flowers grow here as well, like the iconic ramonda flower and several species of mountain orchids. Yet it is not all about the final destination - the ascent to Stražišta leads through beautiful forests, including the Lilac forest you can see in the pictures, and viewpoints that take your breath away.';
+
+/* upozorenje ispod mapa */
+SR_EN[normKey('Imajte u vidu da su ove instrukcije i mape opšte - ne preduzimajte uspone samostalno i bez vodiča ako već ne poznajete stazu. Mapa služi pre svega da prikaže opšti položaj lokacija, ne garantujemo da će staze uvek biti savršeno prohodne. Obavezno se informišite o vremenskim prilikama i najboljim planinarskim praksama. Lokalno stanovništvo pije vodu sa izvora pored planinarskih staza, ali ne možemo garantovati potpuno za njihovu bakteriološku ispravnost.')]='Please note that these instructions and maps are general in nature - do not attempt the ascents on your own and without a guide unless you already know the trail. The map primarily shows the general position of the locations; we cannot guarantee that the trails will always remain uncluttered. Be sure to check the weather forecast and follow best hiking practices. Local residents drink water from the springs along the hiking trails, but we cannot guarantee its safety.';
+
 
 var langPairs=[];
 function collectLang(){
@@ -322,6 +535,7 @@ function setLang(lang){
         if(core!==undefined){lp.node.nodeValue=lead+core+trail}
     }
     document.documentElement.lang=(lang==='en')?'en':'sr';
+    setMeta(lang);
     try{localStorage.setItem('aps_lang',(lang==='en')?'en':'sr')}catch(e){}
     var b=document.getElementById('langBtn');
     if(b){b.textContent=(lang==='en')?'SR':'EN'}
@@ -338,6 +552,5 @@ function initLang(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
-
 </body>
 </html>

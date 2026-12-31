@@ -2,17 +2,18 @@
 <html lang="sr">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ropot – izletište na Suvoj planini | Apartmani Petrović Semče</title>
 <meta name="description" content="Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu, i to ne postepeno, već uvek odjednom. Dan ili dva pre nego što poteče, sa njenog izvora se čuju duboki zvuci nalik roptanju - otuda i ime.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://apartmanisuvaplanina.com/ropot">
+<link rel="canonical" href="https://apartmanisuvaplanina.com/Ropot.html">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apartmani Petrović Semče">
 <meta property="og:title" content="Ropot – izletište na Suvoj planini">
 <meta property="og:description" content="Privremena reka sa slapovima na Suvoj planini: teče od februara do jula, a ime je dobila po roptanju izvora.">
-<meta property="og:url" content="https://apartmanisuvaplanina.com/ropot">
+<meta property="og:url" content="https://apartmanisuvaplanina.com/Ropot.html">
 <meta property="og:image" content="https://apartmanisuvaplanina.com/2.png">
 <meta property="og:locale" content="sr_RS">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +21,7 @@
 <meta name="twitter:description" content="Privremena reka sa slapovima na Suvoj planini: teče od februara do jula, a ime je dobila po roptanju izvora.">
 <meta name="twitter:image" content="https://apartmanisuvaplanina.com/2.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TouristAttraction","name":"Izletište Ropot","description":"Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu.","url":"https://apartmanisuvaplanina.com/ropot","address":{"@type":"PostalAddress","addressLocality":"Štrbovac","addressRegion":"Gadžin Han","addressCountry":"RS"},"geo":{"@type":"GeoCoordinates","latitude":43.101335,"longitude":22.245294}}
+{"@context":"https://schema.org","@type":"TouristAttraction","name":"Izletište Ropot","description":"Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu.","url":"https://apartmanisuvaplanina.com/Ropot.html","address":{"@type":"PostalAddress","addressLocality":"Štrbovac","addressRegion":"Gadžin Han","addressCountry":"RS"},"geo":{"@type":"GeoCoordinates","latitude":43.101335,"longitude":22.245294}}
 </script>
 <style>
 
@@ -57,6 +58,8 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background-color:#c
 .info-section{background:#0d3d2b;padding:70px 40px 80px 40px;scroll-margin-top:100px}
 .info-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;max-width:1080px;margin:0 auto;align-items:center}
 .info-text{font-size:1.1rem;line-height:1.8;color:white}
+.info-text a{color:#ccb083;font-weight:700;text-decoration:underline}
+.info-text a:hover{color:white}
 .info-map{width:100%;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4);background:white}
 .info-map iframe{width:100%;height:420px;border:none;display:block}
 .directions-title{font-size:1.4rem;color:#ccb083;font-weight:700;margin-top:35px}
@@ -79,6 +82,14 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 .header-actions{display:flex;align-items:center;gap:10px}
 
 /* RESPONSIVE */
+/* ===== U MEDIJIMA ===== */
+.media-section{background:#ccb083;padding:60px 40px 70px 40px}
+.media-title{font-size:1.8rem;color:#0d3d2b;font-weight:700;text-align:center;margin-bottom:35px}
+.media-grid{display:grid;grid-template-columns:1fr;gap:50px;max-width:860px;margin:0 auto}
+.media-video{display:flex;flex-direction:column;gap:10px}
+.media-caption{font-size:1.15rem;color:#0d3d2b;font-weight:700;text-align:center;line-height:1.4}
+.media-item{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25);background:#0d3d2b}
+.media-item iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block}
 @media (max-width:950px){
 /* header u jednom redu: logo | hamburger */
 .site-header{flex-direction:row !important;flex-wrap:nowrap;padding:10px 15px;gap:10px}
@@ -105,6 +116,11 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 .directions-text{font-size:1rem;line-height:1.7}
 .info-map iframe{height:290px}
 .page-title{font-size:1.8rem}
+/* mediji */
+.media-section{padding:45px 20px 55px 20px}
+.media-title{font-size:1.5rem;margin-bottom:25px}
+.media-grid{gap:35px}
+.media-caption{font-size:1rem}
 }
 
 </style>
@@ -115,18 +131,18 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <header class="site-header">
     <a href="index.html"><img src="logo.png" alt="Apartmani Petrović Semče - logo" class="main-logo"></a>
 
-    <nav id="mainNav">
+     <nav id="mainNav">
     <a href="index.html">Apartmanski smeštaj</a>
     <a href="tim-bilding.html">Tim bilding i proslave</a>
     <a href="izleti-priroda-gljive.html">Avanture u prirodi</a>
-    <a href="izleti-priroda-gljive.html">Planinarenje</a>
-    <a href="izleti-priroda-gljive.html">Safari i brdski biciklizam</a>
+    <a href="Planinarenje.html">Planinarenje</a>
+    <a href="Safari_Biciklizam_Stranica.html">Safari i brdski biciklizam</a>
 </nav>
 
-<div class="header-actions">
-<button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
-<button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
-</div>
+    <div class="header-actions">
+        <button class="nav-toggle" aria-label="Meni" onclick="toggleNav()">&#9776;</button>
+        <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
 </header>
 
 <!-- ====== NASLOV ====== -->
@@ -170,7 +186,7 @@ footer{background:#0d3d2b;color:#ccb083;padding:45px 40px;text-align:center}
 <section class="info-section">
     <div class="info-grid">
         <div>
-            <p class="info-text">Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu, i to ne postepeno, već uvek odjednom. Dan ili dva pre nego što poteče, sa njenog izvora se čuju duboki zvuci nalik roptanju - otuda i ime. Kraj reke se, na širokoj livadi nalazi izletište sa klupama i vejnjacima koje žitelji okolnih sela redovno uređuju, i s kojeg se pruža pogled na rub Suve planine.</p>
+            <p class="info-text">Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu, i to ne postepeno, već uvek odjednom. Dan ili dva pre nego što poteče, sa njenog izvora se čuju duboki zvuci nalik roptanju - otuda i ime. Kraj reke se, na širokoj livadi nalazi izletište sa klupama i vejnjacima koje žitelji okolnih sela redovno uređuju, i s kojeg se pruža pogled na rub Suve planine. Ako imate vremena na putu ka Ropotu ili nazad, obavezno svratiti u <a href="crkva Krcimir.html">crkvu Vaznesenja Gospodnjeg</a> u Velikom Krčimiru. Izgrađena je u 17. veku, a u 18. ju je posetio Patrijarh Arsenije Jovanović Šakabenta, u toku priprema za veliku seobu, i o tome ostavio natpis na porti.</p>
 
             <h3 class="directions-title">Kako stići?</h3>
             <p class="directions-text">Pođite ka najbližem izlazu iz Semča (jugozapad) i na prvom skretanju levo krenite ka selu Veliki Krčimir. Posle V. Krčimira nastavite ka selu Štrbovac. Pred ulaz u Štrbovac nalazi se skretanje za Ropot. Odatle do samog izvora i izletišta ima oko 500 m peške.</p>
@@ -267,20 +283,30 @@ window.addEventListener('load',function(){
 /* ===== SISTEM PREVODA — standardni blok ===== */
 function normKey(s){return String(s).replace(/\uFE0F/g,'').replace(/\s+/g,' ').trim()}
 var SR_EN_RAW={
-"Apartmanski smeštaj":"Accommodation",
+"Apartmanski smeštaj":"Accomodation",
 "Tim bilding i proslave":"Team building & celebrations",
 "Avanture u prirodi":"Nature is calling",
 "Planinarenje":"Hiking",
-"Safari i brdski biciklizam":"Safari, Mountain biking and Bikepacking",
-"Izletište Ropot":"Ropot Picnic Spot",
+"Safari i brdski biciklizam":"Safari, Mountain biking and bikepacking",
+"Izletište Ropot":"The Ropot Picnic Site",
 "Kako stići?":"How to get there?",
 "← Vrati se na početnu":"← Back to homepage",
 "Miloša Obilića 16, selo Semče, 18245 Gadžin Han":"Miloša Obilića 16, village of Semče, 18245 Gadžin Han",
 "© 2026 Apartmani Petrović Semče. Sva prava zadržana.":"© 2026 Apartmani Petrović Semče. All rights reserved.",
-"Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu, i to ne postepeno, već uvek odjednom. Dan ili dva pre nego što poteče, sa njenog izvora se čuju duboki zvuci nalik roptanju - otuda i ime. Kraj reke se, na širokoj livadi nalazi izletište sa klupama i vejnjacima koje žitelji okolnih sela redovno uređuju, i s kojeg se pruža pogled na rub Suve planine.":"Ropot is a temporary river, with a series of small waterfalls. It starts flowing every year in February or March, and dries up at the end of June or in July — not gradually, but always suddenly. A day or two before it starts flowing, deep sounds resembling rumbling can be heard from its spring — hence the name, Ropot means rumble. By the river, on a wide meadow, there is a picnic spot with benches and tables, regularly maintained by the residents of the surrounding villages, offering a view of the edge of Suva planina.",
-"Pođite ka najbližem izlazu iz Semča (jugozapad) i na prvom skretanju levo krenite ka selu Veliki Krčimir. Posle V. Krčimira nastavite ka selu Štrbovac. Pred ulaz u Štrbovac nalazi se skretanje za Ropot. Odatle do samog izvora i izletišta ima oko 500 m peške.":"Head towards the nearest exit from Semče (southwest) and at the first turn to the left set off towards the village of Veliki Krčimir. After V. Krčimir, continue towards the village of Štrbovac. Just before the entrance to Štrbovac there is a path to Ropot. From there it is about 500 m on foot and uphill to the source of the river and the picnic spot."
+"U medijima":"In the media",
+"Oko magazin: Suva planina – samo hajduci i konji (RTS Oko, 2026)":"Oko magazin: Suva Planina – only outlaws and horses (RTS Oko, 2026)",
+"REKA ROPOT – ČAS JE IMA, ČAS JE NEMA (Dragan Žika Promaja Stojanović, 2025)":"THE ROPOT RIVER – HERE TODAY, GONE TOMORROW (Dragan Žika Promaja Stojanović, 2025)"
 };
 var SR_EN={};for(var k in SR_EN_RAW){SR_EN[normKey(k)]=SR_EN_RAW[k];}
+
+
+/* info-text — rasečeno po granicama <a> taga */
+SR_EN[normKey('Ropot je privremena reka, sa slapovima. Počinje da teče svake godine u februaru ili martu, a presuši krajem juna ili u julu, i to ne postepeno, već uvek odjednom. Dan ili dva pre nego što poteče, sa njenog izvora se čuju duboki zvuci nalik roptanju - otuda i ime. Kraj reke se, na širokoj livadi nalazi izletište sa klupama i vejnjacima koje žitelji okolnih sela redovno uređuju, i s kojeg se pruža pogled na rub Suve planine. Ako imate vremena na putu ka Ropotu ili nazad, obavezno svratiti u ')]='Ropot is a temporary river, with waterfalls. It starts flowing every year in February or March and dries up at the end of June or in July, and not gradually, but rather suddenly. A day or two before it starts flowing, deep sounds resembling rumbling can be heard from its spring - hence its name, meaning something like Rumble or Grunt. Along the river, on a wide meadow, there is a picnic spot with benches and gazebos that the locals from neighbouring villages regularly maintain, and from which there is a view of the edge of Suva Planina. If you have time on the way to Ropot or on the way back, be sure to stop at the ';
+SR_EN[normKey('crkvu Vaznesenja Gospodnjeg')]='Church of the Ascension';
+SR_EN[normKey(' u Velikom Krčimiru. Izgrađena je u 17. veku, a u 18. ju je posetio Patrijarh Arsenije Jovanović Šakabenta, u toku priprema za veliku seobu, i o tome ostavio natpis na porti.')]=' in the village of Veliki Krčimir. It was built in the 17th century, and served as the headquarters of the local resistence against the Ottomans in the 19th.';
+
+/* directions-text — bez linkova, jedan čvor */
+SR_EN[normKey('Pođite ka najbližem izlazu iz Semča (jugozapad) i na prvom skretanju levo krenite ka selu Veliki Krčimir. Posle V. Krčimira nastavite ka selu Štrbovac. Pred ulaz u Štrbovac nalazi se skretanje za Ropot. Odatle do samog izvora i izletišta ima oko 500 m peške.')]='Head towards the nearest exit from Semče (southwest) and at the first turn, turn left towards the village of Veliki Krčimir. After V. Krčimir, continue towards the village of Štrbovac. Just before the entrance to Štrbovac there is a left turn to Ropot. From there it is about 500 m on foot to the spring and the picnic site itself.';
 
 var langPairs=[];
 function collectLang(){
@@ -327,6 +353,5 @@ function initLang(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLang);}else{initLang();}
 </script>
-
 </body>
 </html>
